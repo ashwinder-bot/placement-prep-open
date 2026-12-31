@@ -25,6 +25,21 @@ class Register(Input):
 class Login(Input):
     email: EmailStr
     password: str = Field(max_length=128)
+    otp: str = Field("", max_length=10)
+
+
+class PasswordReset(Input):
+    email: EmailStr
+    recovery_code: str = Field(max_length=64)
+    new_password: str = Field(min_length=8, max_length=128)
+
+
+class PasswordConfirm(Input):
+    password: str = Field(max_length=128)
+
+
+class OtpCode(Input):
+    code: str = Field(max_length=10)
 
 
 class ProfileUpdate(Input):

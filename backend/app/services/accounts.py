@@ -1,4 +1,6 @@
-from sqlalchemy import func, select
+import secrets
+
+from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
 from app.core.config import get_settings, today
@@ -22,7 +24,8 @@ def create_user(db: Session, name: str, email: str, password: str, team: Team | 
         db.flush()
     elif db.scalar(select(func.count()).select_from(TeamMembership).where(TeamMembership.team_id == team.id)) >= get_settings().group_size:
         raise AccountError("This group is full")
-    user = User(name=name, email=email, password_hash=hash_password(password))
+    user = User(name=name, email=email, password_hash=hash_password(password),
+                token_version=secrets.randbelow(1_000_000))  # so an old cookie never matches a reused id
     user.membership = TeamMembership(team=team)
     db.add(user)
     db.flush()
@@ -33,3 +36,11 @@ def create_user(db: Session, name: str, email: str, password: str, team: Team | 
     db.flush()
     planner.generate(db, user, plan)
     return user
+
+
+def delete_user(db: Session, user: User) -> None:
+    """Remove a student and everything of theirs. The database cascades; an emptied group goes too."""
+    team_id = user.team.id
+    db.execute(delete(User).where(User.id == user.id))
+    if not db.scalar(select(func.count()).select_from(TeamMembership).where(TeamMembership.team_id == team_id)):
+        db.execute(delete(Team).where(Team.id == team_id))

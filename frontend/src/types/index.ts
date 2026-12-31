@@ -1,7 +1,7 @@
 export type Status = "not_started" | "in_progress" | "completed" | "needs_practice";
 export type Outcome = "independent" | "hint" | "solution" | "need_practice" | "mastered";
 
-export interface User { id: number; name: string; email: string; preferred_language: string; team_id: number }
+export interface User { id: number; name: string; email: string; preferred_language: string; team_id: number; two_factor: boolean; has_recovery_code: boolean }
 
 export interface Progress {
   status: Status; outcome: Outcome | null; confidence: number; difficulty_experienced: number | null;

@@ -1,6 +1,7 @@
 import { Copy, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { attempt, Card, Empty, ErrorBox, FormModal, Loading, PageHeader, Select } from "../components/ui";
+import Security from "../components/Security";
 import { useApi } from "../hooks/useApi";
 import { api } from "../services/api";
 import type { Plan, Team, User } from "../types";
@@ -79,6 +80,8 @@ export default function Settings({ user, onUser }: { user: User; onUser: (u: Use
           <a className="btn" href="/api/export/roadmap.csv">Export roadmap CSV</a>
         </div>
       </Card>
+
+      <Security user={user} onUser={onUser} />
 
       <Card title="Study log" action={<button className="btn" onClick={() => setModal("session")}>Add session</button>}>
         {!sessions.data?.items.some((s) => s.mine) ? <Empty>No study sessions yet. Use the timer in the top bar or add one here.</Empty> :

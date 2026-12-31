@@ -1,4 +1,5 @@
 import datetime as dt
+import hashlib
 import secrets
 import time
 from collections import defaultdict
@@ -45,6 +46,16 @@ def decode_token(token: str) -> tuple[int, int] | None:
 
 def new_invite_code() -> str:
     return secrets.token_urlsafe(9)
+
+
+def new_recovery_code() -> str:
+    text = secrets.token_hex(10).upper()
+    return "-".join(text[i:i + 5] for i in range(0, 20, 5))
+
+
+def hash_recovery_code(code: str) -> str:
+    """The code is long and random, so a fast hash is enough. Dashes, spaces and case are ignored."""
+    return hashlib.sha256("".join(c for c in code.upper() if c.isalnum()).encode()).hexdigest()
 
 
 def check_throttle(key: str) -> None:

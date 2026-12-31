@@ -54,7 +54,7 @@ python -m app.seed.users student1@example.com student2@example.com          # lo
 docker compose exec app python -m app.seed.users student1@example.com student2@example.com   # Docker
 ```
 
-Use real addresses you like; no email is ever sent. There is no password-reset email, so keep passwords safe.
+Use real addresses you like; no email is ever sent. There is no password-reset email; see [Passwords and account safety](#passwords-and-account-safety).
 
 ## Run with Docker (PostgreSQL)
 
@@ -143,6 +143,18 @@ See `.env.example`.
 | `GROUP_SIZE` | Most students in one group (default 50) |
 | `APP_TIMEZONE` | Decides what "today" means (default `Asia/Kolkata`) |
 | `DEFAULT_START_DATE` | Plan start for new accounts (default: the day the account is created) |
+
+## Passwords and account safety
+
+* At signup each student gets a **recovery code**, shown once. **Forgot password** on the sign-in screen uses it
+  to set a new password, so no email service is needed. Accounts made earlier can create one in Settings.
+* **Two-step sign-in** with an authenticator app can be turned on in Settings.
+* If someone loses both, an administrator with database access runs
+  `python -m app.seed.reset_password student@example.com`.
+* Students can delete their account in Settings. This removes their data, including mock interview records in
+  which they were the interviewer. A group is removed with its last member.
+
+The site stores names, email addresses and study activity. Tell your students who runs it.
 
 ## Deploy
 
