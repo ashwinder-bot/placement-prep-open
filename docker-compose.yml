@@ -23,7 +23,8 @@ services:
       ENVIRONMENT: production
       DATABASE_URL: postgresql://placement:${POSTGRES_PASSWORD}@db:5432/placement
       SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY in .env}
-      SIGNUP_CODE: ${SIGNUP_CODE:?set SIGNUP_CODE in .env}
+      SIGNUP_CODE: ${SIGNUP_CODE:-}
+      OPEN_SIGNUP: ${OPEN_SIGNUP:-false}
       COOKIE_SECURE: ${COOKIE_SECURE:-false}
       APP_TIMEZONE: ${APP_TIMEZONE:-Asia/Kolkata}
       GROUP_SIZE: ${GROUP_SIZE:-50}

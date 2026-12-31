@@ -18,6 +18,7 @@ class Settings(BaseSettings):
     session_days: int = 30
     group_size: int = 50
     signup_code: str = ""
+    open_signup: bool = False  # let anyone create an account in production
     cookie_secure: bool | None = None
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
     app_timezone: str = "Asia/Kolkata"
@@ -48,8 +49,8 @@ class Settings(BaseSettings):
             return
         if self.secret_key == DEV_SECRET or len(self.secret_key) < 32:
             raise RuntimeError("SECRET_KEY must be a random value of at least 32 characters in production")
-        if not self.signup_code:
-            raise RuntimeError("SIGNUP_CODE must be set in production so strangers cannot register")
+        if not self.signup_code and not self.open_signup:
+            raise RuntimeError("Set SIGNUP_CODE, or OPEN_SIGNUP=true to let anyone register")
 
 
 @lru_cache

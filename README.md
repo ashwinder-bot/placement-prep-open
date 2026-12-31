@@ -27,10 +27,12 @@ confirm yourself (with a source link) in each company's "Verified by us" section
 
 One site can host several groups. Each student has a separate account and progress.
 
-1. The first student chooses **Create an account** and enters the signup code, leaving the invite code empty.
+A site can require a signup code (`SIGNUP_CODE`) or be open to anyone (`OPEN_SIGNUP=true`).
+
+1. The first student chooses **Create an account** and enters the signup code if the site asks for one, leaving the invite code empty.
    This starts a new group.
 2. They open **Settings & Team** and copy the invite code.
-3. Everyone else creates an account with the signup code **and** that invite code.
+3. Everyone else creates an account with that invite code (and the signup code, if any).
 
 Group members can see each other's progress, readiness, analytics and mock interview feedback, so only invite
 people who are happy with that. Any member can change the group's targets and scoring weights.
@@ -137,7 +139,8 @@ See `.env.example`.
 | `ENVIRONMENT` | `production` enforces a strong secret, a signup code and Secure cookies |
 | `DATABASE_URL` | SQLite or PostgreSQL URL |
 | `SECRET_KEY` | Signs sessions. `python -c "import secrets; print(secrets.token_urlsafe(48))"` |
-| `SIGNUP_CODE` | Required to create an account |
+| `SIGNUP_CODE` | If set, needed to create an account |
+| `OPEN_SIGNUP` | `true` lets anyone register in production without a code. Bots can too |
 | `COOKIE_SECURE` | `false` only for plain http, such as local Docker |
 | `FORWARDED_ALLOW_IPS` | Docker image: proxy addresses trusted to report the client IP (default: local only) |
 | `GROUP_SIZE` | Most students in one group (default 50) |
