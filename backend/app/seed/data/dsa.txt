@@ -1,0 +1,205 @@
+# Trees
+## Binary Tree Fundamentals
+binary-tree-inorder-traversal|M|DFS|O(n)|O(h)|Recurse left, visit node, recurse right; then redo it with an explicit stack.
+binary-tree-preorder-traversal|M|DFS|O(n)|O(h)|Visit before children; with a stack push right first, then left.
+binary-tree-postorder-traversal|M|DFS|O(n)|O(h)|Left, right, node; or reverse a node-right-left traversal.
+maximum-depth-of-binary-tree|M|DFS|O(n)|O(h)|Depth is 1 plus the larger depth of the two subtrees.
+## Level Order Traversal
+binary-tree-level-order-traversal|M|BFS|O(n)|O(n)|Queue; process exactly the current queue size for each level.
+binary-tree-zigzag-level-order-traversal|I|BFS|O(n)|O(n)|Level order, flipping the write direction on alternate levels.
+maximum-level-sum-of-a-binary-tree|O|BFS|O(n)|O(n)|Track the best sum and its level number.
+populating-next-right-pointers-in-each-node|I|BFS via next pointers|O(n)|O(1)|Use the already linked level above to connect the next one.
+maximum-width-of-binary-tree|I|BFS with indexing|O(n)|O(n)|Give children indices 2i and 2i+1; width is last minus first plus 1.
+## Height, Depth and Diameter
+minimum-depth-of-binary-tree|I|BFS|O(n)|O(n)|The first leaf met in BFS gives the answer.
+diameter-of-binary-tree|M|Postorder DFS|O(n)|O(h)|Return height upward while updating best with left plus right.
+balanced-binary-tree|M|Postorder DFS|O(n)|O(h)|Return -1 as soon as any subtree is unbalanced.
+count-complete-tree-nodes|O|Binary search on tree|O(log^2 n)|O(log n)|If leftmost and rightmost heights match the subtree is perfect.
+binary-tree-maximum-path-sum|I|Postorder DFS|O(n)|O(h)|Return the best one-sided gain; drop negative gains.
+## Structure and Symmetry
+same-tree|M|DFS|O(n)|O(h)|Compare both roots, then recurse on matching children.
+symmetric-tree|M|Mirror DFS|O(n)|O(h)|Compare left.left with right.right and left.right with right.left.
+invert-binary-tree|M|DFS|O(n)|O(h)|Swap children at every node.
+subtree-of-another-tree|I|DFS comparison|O(n*m)|O(h)|At every node test whether the trees are identical.
+merge-two-binary-trees|O|DFS|O(n)|O(h)|Add overlapping nodes and reuse the non-null side.
+## Views and Vertical Order
+binary-tree-right-side-view|M|BFS|O(n)|O(n)|Take the last node of each level.
+@https://www.geeksforgeeks.org/dsa/print-left-view-binary-tree/|Left View of Binary Tree|Easy|M|BFS|O(n)|O(n)|Take the first node of each level.
+@https://www.geeksforgeeks.org/dsa/print-nodes-top-view-binary-tree/|Top View of Binary Tree|Medium|M|BFS with horizontal distance|O(n log n)|O(n)|Keep the first node seen for every horizontal distance.
+@https://www.geeksforgeeks.org/dsa/bottom-view-binary-tree/|Bottom View of Binary Tree|Medium|M|BFS with horizontal distance|O(n log n)|O(n)|Overwrite the value for every horizontal distance.
+@https://www.geeksforgeeks.org/dsa/boundary-traversal-of-binary-tree/|Boundary Traversal of Binary Tree|Medium|M|DFS|O(n)|O(h)|Left boundary, then leaves, then right boundary reversed; avoid duplicates.
+vertical-order-traversal-of-a-binary-tree|I|DFS with coordinates|O(n log n)|O(n)|Record (column,row,value) and sort.
+## Path Problems
+path-sum|M|DFS|O(n)|O(h)|Subtract along the path and check the remainder at a leaf.
+path-sum-ii|I|DFS backtracking|O(n^2)|O(h)|Keep the current path and pop on return.
+path-sum-iii|I|Prefix sum on tree|O(n)|O(n)|Count earlier prefix sums equal to current minus target.
+binary-tree-paths|O|DFS backtracking|O(n^2)|O(h)|Build the string down to each leaf.
+sum-root-to-leaf-numbers|I|DFS|O(n)|O(h)|Pass down value*10 plus digit.
+count-good-nodes-in-binary-tree|I|DFS|O(n)|O(h)|Pass the maximum seen on the path.
+## Lowest Common Ancestor
+lowest-common-ancestor-of-a-binary-tree|M|Postorder DFS|O(n)|O(h)|If both sides return a node the current node is the answer.
+lowest-common-ancestor-of-a-binary-search-tree|M|BST walk|O(h)|O(1)|Go left or right until the two values split.
+all-nodes-distance-k-in-binary-tree|I|DFS then BFS|O(n)|O(n)|Store parents so the tree becomes an undirected graph.
+amount-of-time-for-binary-tree-to-be-infected|O|DFS then BFS|O(n)|O(n)|BFS from the start node using parent links.
+## Binary Search Tree
+search-in-a-binary-search-tree|M|BST walk|O(h)|O(1)|Move left or right by comparison.
+insert-into-a-binary-search-tree|M|BST walk|O(h)|O(1)|Find the null spot where the value belongs.
+delete-node-in-a-bst|M|BST recursion|O(h)|O(h)|With two children copy the inorder successor, then delete it.
+validate-binary-search-tree|M|DFS with bounds|O(n)|O(h)|Pass an allowed (low, high) range downward.
+kth-smallest-element-in-a-bst|M|Inorder traversal|O(h+k)|O(h)|Inorder of a BST is sorted; stop at the kth node.
+two-sum-iv-input-is-a-bst|I|Inorder or hash set|O(n)|O(n)|Look up target minus value while traversing.
+convert-sorted-array-to-binary-search-tree|I|Divide and conquer|O(n)|O(log n)|Pick the middle element as root recursively.
+binary-search-tree-iterator|I|Controlled inorder stack|O(1) amortized|O(h)|Keep the left spine on a stack.
+recover-binary-search-tree|I|Inorder traversal|O(n)|O(h)|Find the two places where inorder order breaks.
+## Construct Binary Tree
+construct-binary-tree-from-preorder-and-inorder-traversal|M|Divide and conquer|O(n)|O(n)|Preorder gives the root; a map finds its inorder split.
+construct-binary-tree-from-inorder-and-postorder-traversal|I|Divide and conquer|O(n)|O(n)|Postorder end is the root; build right before left.
+construct-binary-search-tree-from-preorder-traversal|I|Bounds recursion|O(n)|O(h)|Consume values while they fit under the upper bound.
+maximum-binary-tree|O|Monotonic stack|O(n)|O(n)|The maximum splits the array into left and right subtrees.
+## Serialization
+serialize-and-deserialize-binary-tree|M|Preorder with null markers|O(n)|O(n)|Write # for nulls and rebuild in the same order.
+serialize-and-deserialize-bst|I|Preorder with bounds|O(n)|O(n)|BST bounds make null markers unnecessary.
+find-duplicate-subtrees|O|Subtree hashing|O(n^2)|O(n^2)|Serialize each subtree and count the strings.
+## Iterative and Morris Traversal
+flatten-binary-tree-to-linked-list|I|Morris style rewiring|O(n)|O(1)|Attach the right subtree after the rightmost node of the left one.
+@https://www.geeksforgeeks.org/dsa/inorder-tree-traversal-without-recursion-and-without-stack/|Morris Inorder Traversal|Medium|I|Morris threading|O(n)|O(1)|Thread the predecessor back to the node, then remove the thread.
+## Tree DFS
+leaf-similar-trees|O|DFS|O(n)|O(h)|Compare the leaf sequences.
+longest-univalue-path|O|Postorder DFS|O(n)|O(h)|Extend a side only when the child value matches.
+delete-nodes-and-return-forest|O|Postorder DFS|O(n)|O(n)|Return null for deleted nodes and collect their children.
+binary-tree-cameras|O|Greedy postorder|O(n)|O(h)|Place cameras at parents of uncovered leaves.
+## Trie
+implement-trie-prefix-tree|M|Trie|O(L)|O(total chars)|Each node holds children and an end flag.
+design-add-and-search-words-data-structure|I|Trie with DFS|O(L) to O(26^L)|O(total chars)|On a dot try every child.
+replace-words|O|Trie|O(total chars)|O(total chars)|Stop at the first root found while walking the word.
+maximum-xor-of-two-numbers-in-an-array|O|Binary trie|O(32n)|O(32n)|Greedily choose the opposite bit.
+word-search-ii|I|Trie with backtracking|O(m*n*4^L)|O(total chars)|Walk the board and trie together and prune found words.
+# Dynamic Programming
+## Recursion, Memoization and Tabulation
+fibonacci-number|M|1D DP|O(n)|O(1)|Write recursion, then memo, then table, then two variables.
+climbing-stairs|M|1D DP|O(n)|O(1)|ways(n) = ways(n-1) + ways(n-2).
+n-th-tribonacci-number|O|1D DP|O(n)|O(1)|Roll three variables.
+min-cost-climbing-stairs|M|1D DP|O(n)|O(1)|Cost to reach a step is the cheaper of the previous two.
+## Identifying DP and 1D DP
+@https://www.geeksforgeeks.org/problems/geek-jump/1|Frog Jump (minimum energy)|Easy|M|1D DP|O(n)|O(1)|dp[i] is the cheaper of jumping from i-1 or i-2.
+house-robber|M|Take or skip|O(n)|O(1)|best = max(skip, previous-previous plus current).
+house-robber-ii|M|Circular take or skip|O(n)|O(1)|Solve once without the first house and once without the last.
+delete-and-earn|I|Take or skip|O(n+max)|O(max)|Bucket by value, then it is House Robber.
+decode-ways|I|1D DP|O(n)|O(1)|Add ways for a valid one-digit and two-digit suffix.
+word-break|M|Prefix DP|O(n^2*L)|O(n)|dp[i] is true if some word ends a true prefix.
+@https://www.geeksforgeeks.org/problems/geeks-training/1|Ninja Training|Medium|M|DP with last-choice state|O(n)|O(1)|State is (day, activity done last).
+## Grid DP
+unique-paths|M|Grid DP|O(m*n)|O(n)|Paths come from above and from the left.
+unique-paths-ii|I|Grid DP|O(m*n)|O(n)|Obstacle cells contribute zero.
+minimum-path-sum|M|Grid DP|O(m*n)|O(n)|Add the cell to the cheaper of top and left.
+triangle|M|Grid DP|O(n^2)|O(n)|Fill from the bottom row upward.
+minimum-falling-path-sum|I|Grid DP|O(n^2)|O(n)|Three predecessors per cell.
+maximal-square|I|2D DP|O(m*n)|O(n)|Side is 1 plus the minimum of three neighbours.
+## 0/1 Knapsack and Subsets
+@https://www.geeksforgeeks.org/dsa/0-1-knapsack-problem-dp-10/|0/1 Knapsack|Medium|M|0/1 knapsack|O(n*W)|O(W)|Iterate capacity downward so each item is used once.
+@https://www.geeksforgeeks.org/dsa/subset-sum-problem-dp-25/|Subset Sum|Medium|M|0/1 knapsack|O(n*S)|O(S)|Boolean reachability over sums, iterating downward.
+partition-equal-subset-sum|M|0/1 knapsack|O(n*S)|O(S)|Ask whether half the total is reachable.
+target-sum|M|0/1 knapsack count|O(n*S)|O(S)|Count subsets with sum (total+target)/2.
+last-stone-weight-ii|I|0/1 knapsack|O(n*S)|O(S)|Split into two groups with closest sums.
+ones-and-zeroes|O|2D knapsack|O(l*m*n)|O(m*n)|Two capacities, both iterated downward.
+## Unbounded Knapsack
+coin-change|M|Unbounded knapsack|O(n*A)|O(A)|Minimum coins: try every coin for each amount.
+coin-change-ii|M|Unbounded knapsack count|O(n*A)|O(A)|Loop coins outside to count combinations.
+combination-sum-iv|I|Count ordered ways|O(n*T)|O(T)|Loop target outside because order matters.
+perfect-squares|I|Unbounded knapsack|O(n*sqrt n)|O(n)|Squares act as coins.
+integer-break|O|1D DP|O(n^2)|O(n)|Choose the first piece and either stop or split the rest.
+@https://www.geeksforgeeks.org/dsa/cutting-a-rod-dp-13/|Rod Cutting|Medium|M|Unbounded knapsack|O(n^2)|O(n)|Try every first cut length.
+## Longest Common Subsequence Family
+longest-common-subsequence|M|2D string DP|O(m*n)|O(n)|Match extends the diagonal, otherwise take the better neighbour.
+@https://www.geeksforgeeks.org/dsa/longest-common-substring-dp-29/|Longest Common Substring|Medium|M|2D string DP|O(m*n)|O(n)|Like LCS but reset to zero on mismatch.
+longest-palindromic-subsequence|I|LCS with reverse|O(n^2)|O(n)|LCS of the string and its reverse.
+shortest-common-supersequence|I|LCS reconstruction|O(m*n)|O(m*n)|Build the LCS table, then walk back merging characters.
+distinct-subsequences|I|2D string DP|O(m*n)|O(n)|On a match either use or skip the character.
+edit-distance|M|2D string DP|O(m*n)|O(n)|Insert, delete or replace map to three neighbours.
+## Longest Increasing Subsequence
+longest-increasing-subsequence|M|LIS|O(n log n)|O(n)|Keep smallest tails and binary search.
+number-of-longest-increasing-subsequence|I|LIS with counts|O(n^2)|O(n)|Track length and count per index.
+largest-divisible-subset|O|LIS variant|O(n^2)|O(n)|Sort, then chain by divisibility.
+longest-string-chain|I|LIS on strings|O(n*L^2)|O(n)|Sort by length and remove one character to find predecessors.
+russian-doll-envelopes|O|LIS after sorting|O(n log n)|O(n)|Sort width ascending, height descending, then LIS on heights.
+maximum-length-of-repeated-subarray|O|2D DP|O(m*n)|O(n)|Common suffix length for every index pair.
+## Stock Buy and Sell DP
+best-time-to-buy-and-sell-stock-ii|M|State machine DP|O(n)|O(1)|Sum every positive daily difference.
+best-time-to-buy-and-sell-stock-with-cooldown|I|State machine DP|O(n)|O(1)|States are holding, just sold and resting.
+best-time-to-buy-and-sell-stock-with-transaction-fee|I|State machine DP|O(n)|O(1)|Pay the fee once per sale.
+best-time-to-buy-and-sell-stock-iii|I|State machine DP|O(n)|O(1)|Four variables for two transactions.
+best-time-to-buy-and-sell-stock-iv|O|State machine DP|O(n*k)|O(k)|Keep buy and sell arrays of size k.
+## Matrix Chain and Partition DP
+@https://www.geeksforgeeks.org/dsa/matrix-chain-multiplication-dp-8/|Matrix Chain Multiplication|Hard|M|Interval DP|O(n^3)|O(n^2)|Try every split k between i and j.
+burst-balloons|I|Interval DP|O(n^3)|O(n^2)|Choose which balloon bursts last in the range.
+minimum-cost-to-cut-a-stick|O|Interval DP|O(c^3)|O(c^2)|Sort cuts and pick the first cut in each interval.
+palindrome-partitioning-ii|I|Partition DP|O(n^2)|O(n^2)|Cut after every palindromic prefix and take the minimum.
+partition-array-for-maximum-sum|O|Partition DP|O(n*k)|O(n)|Try every length of the last block.
+minimum-score-triangulation-of-polygon|O|Interval DP|O(n^3)|O(n^2)|Fix an edge and choose the third vertex.
+## DP on Trees
+house-robber-iii|I|Tree DP|O(n)|O(h)|Return (robbed, skipped) for each node.
+unique-binary-search-trees|I|Catalan DP|O(n^2)|O(n)|Multiply left and right counts over every root.
+## Bitmask DP Basics
+partition-to-k-equal-sum-subsets|I|Bitmask DP|O(n*2^n)|O(2^n)|State is the set of used items; track the current bucket fill.
+can-i-win|O|Bitmask memoization|O(n*2^n)|O(2^n)|State is the set of chosen numbers.
+shortest-path-visiting-all-nodes|O|BFS over bitmask|O(n^2*2^n)|O(n*2^n)|State is (node, visited mask).
+# Graphs
+## Representation and Traversal
+find-if-path-exists-in-graph|M|BFS or DFS|O(V+E)|O(V+E)|Build an adjacency list and traverse from the source.
+find-the-town-judge|O|Degree counting|O(V+E)|O(V)|Judge has indegree n-1 and outdegree 0.
+find-center-of-star-graph|O|Degree counting|O(1)|O(1)|The shared endpoint of the first two edges.
+keys-and-rooms|I|DFS|O(V+E)|O(V)|Traverse from room 0 and check everything was visited.
+clone-graph|I|DFS with hash map|O(V+E)|O(V)|Map old nodes to copies before recursing.
+## Connected Components and Grids
+number-of-provinces|M|Connected components|O(n^2)|O(n)|Start a traversal from every unvisited node and count.
+number-of-islands|M|Grid DFS|O(m*n)|O(m*n)|Sink each island when found.
+flood-fill|M|Grid DFS|O(m*n)|O(m*n)|Skip when the new colour equals the old one.
+max-area-of-island|I|Grid DFS|O(m*n)|O(m*n)|Return the size from each DFS.
+surrounded-regions|I|Border DFS|O(m*n)|O(m*n)|Mark regions touching the border as safe.
+pacific-atlantic-water-flow|I|Multi-source DFS|O(m*n)|O(m*n)|Search uphill from each ocean and intersect.
+## BFS Shortest Path
+rotting-oranges|M|Multi-source BFS|O(m*n)|O(m*n)|Start with all rotten oranges in the queue.
+01-matrix|I|Multi-source BFS|O(m*n)|O(m*n)|BFS outward from every zero.
+shortest-path-in-binary-matrix|I|BFS|O(n^2)|O(n^2)|Eight directions; first arrival is shortest.
+open-the-lock|I|BFS on states|O(10^4*8)|O(10^4)|Each combination is a node.
+minimum-genetic-mutation|O|BFS on strings|O(B*L)|O(B)|Change one character at a time within the bank.
+snakes-and-ladders|O|BFS|O(n^2)|O(n^2)|Convert square numbers to cells carefully.
+## Word Ladder
+word-ladder|M|BFS on words|O(N*L^2)|O(N*L)|Use wildcard patterns as adjacency buckets.
+word-ladder-ii|O|BFS then backtracking|O(N*L^2) plus paths|O(N*L)|Build the level DAG, then backtrack from the end.
+## Cycle Detection and Topological Sort
+course-schedule|M|Kahn's algorithm|O(V+E)|O(V+E)|A cycle exists if not every node is removed.
+course-schedule-ii|M|Topological sort|O(V+E)|O(V+E)|The removal order is the answer.
+find-eventual-safe-states|I|Three colour DFS|O(V+E)|O(V)|Nodes that reach a cycle are unsafe.
+parallel-courses-iii|O|Topological DP|O(V+E)|O(V+E)|Finish time is own time plus the slowest prerequisite.
+@https://www.geeksforgeeks.org/dsa/detect-cycle-undirected-graph/|Detect Cycle in an Undirected Graph|Medium|M|DFS with parent|O(V+E)|O(V)|A visited neighbour that is not the parent means a cycle.
+redundant-connection|M|Union find|O(n*a(n))|O(n)|The first edge joining an already joined pair is the answer.
+## Bipartite Graph
+is-graph-bipartite|M|Two colouring|O(V+E)|O(V)|Colour neighbours oppositely in every component.
+possible-bipartition|I|Two colouring|O(V+E)|O(V+E)|Dislikes are edges.
+## Dijkstra
+network-delay-time|M|Dijkstra|O(E log V)|O(V+E)|Answer is the largest shortest distance.
+path-with-minimum-effort|I|Dijkstra on grid|O(mn log mn)|O(mn)|Path cost is the maximum step, not the sum.
+path-with-maximum-probability|I|Dijkstra max heap|O(E log V)|O(V+E)|Multiply probabilities and take the largest first.
+swim-in-rising-water|O|Dijkstra on grid|O(n^2 log n)|O(n^2)|Cost is the highest cell on the path.
+number-of-ways-to-arrive-at-destination|O|Dijkstra with counting|O(E log V)|O(V+E)|Reset the count on a shorter path, add on a tie.
+## Bellman-Ford and Floyd-Warshall
+cheapest-flights-within-k-stops|M|Bellman-Ford|O(k*E)|O(V)|Relax k+1 times using a copy of the previous distances.
+find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance|I|Floyd-Warshall|O(V^3)|O(V^2)|All pairs shortest paths, then count reachable cities.
+@https://www.geeksforgeeks.org/dsa/bellman-ford-algorithm-dp-23/|Bellman-Ford with Negative Cycle Detection|Medium|M|Bellman-Ford|O(V*E)|O(V)|A relaxation on the Vth pass means a negative cycle.
+@https://www.geeksforgeeks.org/dsa/floyd-warshall-algorithm-dp-16/|Floyd-Warshall All Pairs Shortest Path|Medium|I|Floyd-Warshall|O(V^3)|O(V^2)|The intermediate vertex is the outer loop.
+## Minimum Spanning Tree
+min-cost-to-connect-all-points|M|Prim or Kruskal|O(n^2)|O(n)|Prim with a distance array suits dense graphs.
+@https://www.geeksforgeeks.org/dsa/prims-minimum-spanning-tree-mst-greedy-algo-5/|Prim's Algorithm|Medium|M|Prim|O(E log V)|O(V+E)|Grow the tree with the cheapest outgoing edge.
+@https://www.geeksforgeeks.org/dsa/kruskals-minimum-spanning-tree-algorithm-greedy-algo-2/|Kruskal's Algorithm|Medium|M|Kruskal with DSU|O(E log E)|O(V)|Sort edges and skip those inside one component.
+## Disjoint Set Union
+@https://www.geeksforgeeks.org/dsa/union-by-rank-and-path-compression-in-union-find-algorithm/|Union by Rank and Path Compression|Medium|M|DSU|O(a(n)) per op|O(n)|Compress on find and attach the smaller tree under the larger.
+number-of-operations-to-make-network-connected|I|DSU|O(E*a(n))|O(n)|Need at least n-1 cables; answer is components minus 1.
+accounts-merge|I|DSU|O(N log N)|O(N)|Union emails that share an account.
+satisfiability-of-equality-equations|O|DSU|O(n)|O(1)|Union equalities first, then check inequalities.
+most-stones-removed-with-same-row-or-column|O|DSU|O(n*a(n))|O(n)|Answer is stones minus components.
+## Strongly Connected Components
+@https://www.geeksforgeeks.org/dsa/strongly-connected-components/|Strongly Connected Components (Kosaraju)|Hard|M|Kosaraju|O(V+E)|O(V)|Order by finish time, transpose, then DFS in reverse order.
+## Bridges and Articulation Points
+critical-connections-in-a-network|I|Tarjan low-link|O(V+E)|O(V+E)|An edge is a bridge if low[child] > disc[parent].
+@https://www.geeksforgeeks.org/dsa/articulation-points-or-cut-vertices-in-a-graph/|Articulation Points|Hard|I|Tarjan low-link|O(V+E)|O(V)|Cut vertex if a child cannot reach above it.

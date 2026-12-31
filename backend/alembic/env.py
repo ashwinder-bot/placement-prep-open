@@ -1,0 +1,10 @@
+from alembic import context
+
+from app import models  # noqa: F401  registers tables
+from app.database.session import Base, engine
+
+with engine.connect() as connection:
+    context.configure(connection=connection, target_metadata=Base.metadata, render_as_batch=True,
+                      compare_type=True)
+    with context.begin_transaction():
+        context.run_migrations()

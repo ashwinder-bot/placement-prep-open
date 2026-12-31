@@ -1,0 +1,102 @@
+# cs|Object-Oriented Programming|oop
+## Core Concepts
+Classes and Objects|A class is a blueprint defining state and behaviour; an object is a runtime instance with its own state.|What is the difference between a class and an object? => A class is a definition; an object occupies memory and is created from it.
+Encapsulation|Bundle data with the methods that use it and restrict direct access so invariants hold.|How is encapsulation different from data hiding? => Encapsulation is bundling; data hiding is restricting access, usually via private members.
+Abstraction|Expose what an object does and hide how it does it, through interfaces and abstract types.|Abstraction vs encapsulation? => Abstraction is a design-level view of essential behaviour; encapsulation is implementation-level protection of state.
+Inheritance|A subclass reuses and extends a superclass; it models an is-a relationship.|What is the diamond problem? => Ambiguity when two parents share a base. C++ uses virtual inheritance, Python uses MRO, Java forbids multiple class inheritance.
+Polymorphism|One interface, many behaviours: overloading, overriding and generics.|Name the two main kinds. => Compile-time (overloading, templates) and runtime (overriding via dynamic dispatch).
+## Class Mechanics
+Constructors|Initialise objects; default, parameterised, copy and chaining forms.|Can a constructor be virtual in C++? => No. The vtable pointer is set up during construction. Destructors can and should be virtual in base classes.
+Method Overloading|Same method name with different parameter lists, resolved at compile time.|Can you overload by return type only? => Not in Java or C++.
+Method Overriding|A subclass replaces an inherited method with the same signature; dispatch uses the runtime type.|Can static methods be overridden? => No, they are hidden, not overridden.
+Interfaces|A contract of methods a type promises to implement.|When prefer an interface over an abstract class? => When unrelated types share a capability or a type needs several contracts.
+Abstract Classes|A partially implemented base that cannot be instantiated.|Can an abstract class have a constructor? => Yes, it runs when a subclass is constructed.
+Access Modifiers|public, protected, private (and package-private in Java) control visibility.|What is Java's default access? => Package-private.
+Static and Final|static belongs to the class; final prevents reassignment, overriding or subclassing.|Does final make an object immutable? => No, only the reference cannot be reassigned.
+## Relationships and Design
+Association, Aggregation and Composition|Association is a general link; aggregation is has-a with independent lifetime; composition is has-a with owned lifetime.|Give an example of each. => Teacher-Student, Team-Player, House-Room.
+SOLID Principles|Single responsibility, Open-closed, Liskov substitution, Interface segregation, Dependency inversion.|Give a Liskov violation. => A Square subclassing a mutable Rectangle breaks callers that set width and height independently.
+Composition over Inheritance|Assemble behaviour from parts to avoid brittle deep hierarchies.|Why favour composition? => Behaviour can change at runtime and subclasses do not depend on parent internals.
+## Exceptions and Polymorphism in Practice
+Exception Handling|try, catch, finally; checked versus unchecked; fail loudly and clean up reliably.|Checked vs unchecked in Java? => Checked must be declared or caught; unchecked derive from RuntimeException or Error.
+Runtime vs Compile-time Polymorphism|Static binding picks overloads by declared types; dynamic binding picks overrides by actual type.|How does C++ implement runtime polymorphism? => Virtual functions through a vtable and vptr.
+## Coding Examples
+Coding: Shape Area Hierarchy|Model Shape with area() and implement Circle and Rectangle. Java: interface Shape { double area(); } record Circle(double r) implements Shape { public double area(){ return Math.PI*r*r; } }  Python: class Shape(ABC): @abstractmethod def area(self) -> float: ...  C++: struct Shape { virtual double area() const = 0; virtual ~Shape() = default; };|Why does the C++ base need a virtual destructor? => Deleting through a base pointer must run the derived destructor.
+Coding: Bank Account with Encapsulation|Keep balance private and allow changes only through deposit and withdraw that validate amounts. Write it in Java, Python and C++.|How does Python express private state? => By convention with a leading underscore; double underscore triggers name mangling.
+# cs|Operating Systems|os
+## Processes and Threads
+Process and Thread|A process has its own address space; threads share it but have separate stacks and registers.|Why is a thread switch cheaper? => The address space stays, so no TLB flush for the same process.
+Process Lifecycle|New, ready, running, waiting, terminated; the scheduler and events drive transitions.|What are zombie and orphan processes? => Zombie: exited but not reaped. Orphan: parent exited, adopted by init.
+Context Switching|Saving one execution context and restoring another; pure overhead.|What is stored? => Registers, program counter, stack pointer and memory-management information in the PCB or TCB.
+## CPU Scheduling
+CPU Scheduling Criteria|Utilisation, throughput, turnaround, waiting and response time.|Turnaround and waiting time formulas? => Turnaround = completion - arrival; waiting = turnaround - burst.
+FCFS Scheduling|Non-preemptive arrival order; suffers the convoy effect.|Numerical: bursts 24, 3, 3 all at time 0. Average waiting time? => (0+24+27)/3 = 17.
+SJF and SRTF|Shortest job first minimises average waiting time; SRTF is its preemptive form.|Numerical: bursts 6, 8, 7, 3 at time 0 with SJF. Average waiting? => Order 3,6,7,8 gives (0+3+9+16)/4 = 7.
+Round Robin|Each process gets a time quantum in turn.|Numerical: bursts 24, 3, 3 with quantum 4. Average waiting? => Waits 6, 4, 7 so 17/3 = 5.67.
+Priority Scheduling|Highest priority runs first; risk of starvation.|How is starvation fixed? => Aging: raise the priority of long-waiting processes.
+## Synchronization
+Synchronization and Race Conditions|Unordered access to shared data gives results that depend on timing.|What is a race condition? => Outcome depends on interleaving of unsynchronised accesses with at least one write.
+Critical Section|Code touching shared data; needs mutual exclusion, progress and bounded waiting.|Name the three requirements. => Mutual exclusion, progress, bounded waiting.
+Mutex|A lock owned by one thread at a time; only the owner releases it.|Mutex vs spinlock? => A mutex sleeps the waiter; a spinlock busy-waits and suits very short sections.
+Semaphore|An integer with atomic wait and signal; counting or binary.|Semaphore vs mutex? => A semaphore has no ownership and can signal between threads.
+## Deadlocks
+Deadlocks|Mutual exclusion, hold and wait, no preemption, circular wait must all hold.|How can you prevent deadlock in code? => Acquire locks in a fixed global order.
+Banker's Algorithm|Grant a request only if the resulting state is safe.|Numerical: 12 units; P1 holds 5 max 10, P2 holds 2 max 4, P3 holds 2 max 9. Safe? => Free 3. Run P2 (free 5), P1 (free 10), P3. Safe.
+## Memory Management
+Paging|Fixed-size pages map to frames through a page table, removing external fragmentation.|Numerical: 32-bit address, 4 KB pages. Page offset and page number bits? => 12 offset, 20 page number.
+Segmentation|Variable-size logical units such as code, stack and heap.|Which fragmentation does it cause? => External.
+Virtual Memory|Each process sees a large private address space backed by RAM and disk with demand paging.|What happens on a page fault? => Trap, locate the page on disk, pick a frame, load it, update the table, restart the instruction.
+Page Replacement Algorithms|FIFO, LRU and Optimal choose a victim frame.|Numerical: reference 1,2,3,4,1,2,5,1,2,3,4,5 with 3 frames under FIFO. Faults? => 9; with 4 frames it is 10 (Belady's anomaly).
+Thrashing|The system pages more than it computes because working sets do not fit.|How to fix it? => Reduce multiprogramming or use working-set or page-fault-frequency control.
+## Files and Linux
+File Systems|Organise data as files and directories; inodes hold metadata and block pointers.|Hard link vs soft link? => A hard link is another name for the same inode; a soft link stores a path.
+Linux Fundamentals|Processes, permissions, pipes and signals; ps, top, grep, find, chmod, kill.|What does chmod 754 mean? => Owner rwx, group r-x, others r--.
+# cs|DBMS|dbms
+## Fundamentals
+Database Fundamentals|A database is organised persistent data; the DBMS manages storage, queries, integrity and concurrency.|What are the three schema levels? => External, conceptual and internal.
+DBMS vs RDBMS|An RDBMS stores data in relations with keys and constraints and is queried with SQL.|Is every DBMS relational? => No; hierarchical, document and key-value systems are not.
+Keys|Super, candidate, primary, alternate, foreign and composite keys.|Primary key vs unique? => A table has one primary key which cannot be NULL; unique constraints may be many.
+Views|A stored query presented as a virtual table; materialised views store results.|Can a view be updated? => Simple single-table views often can; aggregated ones generally cannot.
+## Normalization
+Functional Dependencies|X determines Y when equal X values force equal Y values; used to find keys.|Numerical: R(A,B,C,D) with A->B, B->C, C->D. Candidate key? => A.
+1NF and 2NF|1NF needs atomic values; 2NF removes partial dependencies on part of a composite key.|Give a 2NF violation. => In (student, course) -> grade, storing student_name depends on student alone.
+3NF and BCNF|3NF removes transitive dependencies; BCNF requires every determinant to be a super key.|How can a table be 3NF but not BCNF? => A non-super-key determines a prime attribute.
+## Transactions and Concurrency
+Transactions and ACID|Atomicity, consistency, isolation, durability.|Which mechanism gives durability? => Write-ahead logging flushed at commit.
+Isolation Levels|Read uncommitted, read committed, repeatable read, serializable.|Which anomalies exist? => Dirty read, non-repeatable read, phantom; serializable prevents all.
+Concurrency Control|Two-phase locking, timestamps and MVCC keep schedules serializable.|What is two-phase locking? => A growing phase acquires locks, a shrinking phase releases; no acquiring after release.
+Database Deadlocks|Transactions wait on each other's locks; the DBMS detects a cycle and aborts one.|How should an app react? => Retry the aborted transaction.
+## Performance and Storage
+Indexing|An auxiliary structure that trades write cost and space for faster lookups.|Why might an index be ignored? => Low selectivity, a function on the column, or a missing leftmost column in a composite index.
+B-trees and B+ trees|Balanced high-fanout trees; B+ keeps data in linked leaves, ideal for range scans.|Why B+ trees for disks? => High fanout means few page reads and linked leaves give fast ranges.
+Query Optimization|The planner picks access paths and join order using statistics.|First tool for a slow query? => EXPLAIN ANALYZE.
+Joins|Inner, left, right, full, cross and self joins; executed by nested loop, hash or merge.|When is a hash join good? => Large unsorted inputs joined on equality.
+SQL vs NoSQL|Relational schemas and ACID versus flexible models and easy horizontal scale.|When pick NoSQL? => Very high scale with simple access patterns or a naturally non-relational model.
+# cs|Computer Networks|cn
+## Models
+OSI Model|Physical, data link, network, transport, session, presentation, application.|Which layer do routers and switches work at? => Routers layer 3, classic switches layer 2.
+TCP/IP Model|Link, internet, transport, application.|How does it map to OSI? => Application covers OSI layers 5 to 7.
+## Transport
+TCP vs UDP|TCP is connection-oriented, reliable and ordered; UDP is connectionless and light.|Who uses UDP? => DNS, video calls, games and QUIC.
+TCP Handshake|SYN, SYN-ACK, ACK to open; FIN and ACK pairs to close.|Why three steps? => Both sides must confirm the other's initial sequence number.
+## Addressing
+IP Addressing|Logical host addresses split into network and host parts.|What are private IPv4 ranges? => 10/8, 172.16/12, 192.168/16.
+IPv4 and IPv6|32-bit versus 128-bit addresses; IPv6 drops broadcast and header checksum.|Why IPv6? => Address exhaustion and simpler routing.
+Subnetting|Borrow host bits to create smaller networks.|Numerical: usable hosts in a /26? => 2^6 - 2 = 62.
+DNS|Resolves names to addresses through root, TLD and authoritative servers with caching.|A vs CNAME record? => A maps a name to IPv4; CNAME aliases one name to another.
+DHCP|Leases IP configuration to hosts.|What are the four steps? => Discover, Offer, Request, Acknowledge.
+ARP|Maps an IP address to a MAC address on the local network.|Is ARP secure? => No; ARP spoofing is possible.
+NAT|Rewrites addresses so many private hosts share a public one.|What is PAT? => NAT that also distinguishes connections by port.
+## Web Protocols
+HTTP and HTTPS|Stateless request-response protocol; HTTPS adds TLS.|What did HTTP/2 add? => Binary framing and multiplexing over one connection.
+HTTP Methods|GET, POST, PUT, PATCH, DELETE with safety and idempotency semantics.|Which are idempotent? => GET, PUT, DELETE, HEAD, OPTIONS; POST is not.
+HTTP Status Codes|2xx success, 3xx redirect, 4xx client error, 5xx server error.|401 vs 403? => 401 is not authenticated; 403 is authenticated but not allowed.
+SSL/TLS Fundamentals|Certificates authenticate the server; key exchange creates symmetric session keys.|Why symmetric keys after the handshake? => They are far faster than public-key operations.
+REST APIs|Resources identified by URLs, manipulated with HTTP semantics, stateless.|What makes an API RESTful? => Statelessness, uniform interface and cacheable resource representations.
+Cookies and Sessions|Cookies are client-stored values; sessions keep server state keyed by an id.|What do HttpOnly, Secure and SameSite do? => Block script access, require HTTPS, limit cross-site sending.
+WebSockets|A persistent full-duplex channel upgraded from HTTP.|WebSocket vs polling? => One connection with server push instead of repeated requests.
+## Infrastructure
+Routing and Switching|Switches forward frames by MAC; routers forward packets by IP using routing tables.|Distance vector vs link state? => RIP shares distances with neighbours; OSPF floods topology and runs Dijkstra.
+Firewalls|Filter traffic by rules; stateless or stateful.|What does stateful mean? => It tracks connections and allows return traffic.
+Proxy and Reverse Proxy|A forward proxy acts for clients; a reverse proxy sits in front of servers.|What can a reverse proxy do? => TLS termination, load balancing and caching.
+Network Interview: What happens when you type a URL|DNS lookup, TCP and TLS setup, HTTP request, server processing, rendering.|Walk through it. => Cache checks, DNS, TCP handshake, TLS, request, response, parse, fetch subresources, render.

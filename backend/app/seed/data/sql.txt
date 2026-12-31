@@ -1,0 +1,62 @@
+# SQL
+## SELECT and WHERE
+recyclable-and-low-fat-products|M|WHERE|Filter on two conditions.
+find-customer-referee|M|NULL handling|NULL needs IS NULL.
+big-countries|I|OR filtering|Either condition qualifies.
+article-views-i|I|DISTINCT and ORDER BY|Self-views, deduplicated and sorted.
+invalid-tweets|O|String functions|Use character length.
+not-boring-movies|O|WHERE and ORDER BY|Odd id, exclude a value, sort by rating.
+## Joins
+combine-two-tables|M|LEFT JOIN|Keep people without an address.
+replace-employee-id-with-the-unique-identifier|I|LEFT JOIN|Unmatched rows show NULL.
+product-sales-analysis-i|I|INNER JOIN|Join sales to product names.
+customer-who-visited-but-did-not-make-any-transactions|M|Anti join|LEFT JOIN and keep NULL matches.
+employee-bonus|I|LEFT JOIN with NULL|Include missing bonuses.
+employees-earning-more-than-their-managers|M|Self join|Join employee to manager.
+rising-temperature|M|Self join on dates|Compare with the previous calendar day.
+customers-who-never-order|M|Anti join|NOT EXISTS or LEFT JOIN.
+students-and-examinations|I|CROSS JOIN|Build all pairs, then left join counts.
+## GROUP BY, HAVING and Aggregates
+duplicate-emails|M|GROUP BY HAVING|Count above one.
+classes-with-at-least-5-students|M|HAVING|Group then filter.
+find-followers-count|I|COUNT per group|Order by user.
+average-time-of-process-per-machine|I|Conditional aggregation|Average end minus start.
+project-employees-i|I|AVG with join|Round to two decimals.
+percentage-of-users-attended-a-contest|O|Ratio aggregation|Divide by the total user count.
+queries-quality-and-percentage|O|AVG of expressions|Boolean average gives the percentage.
+managers-with-at-least-5-direct-reports|M|GROUP BY and join|Group by manager id.
+customers-who-bought-all-products|I|Relational division|Compare distinct counts.
+## Subqueries and CTEs
+second-highest-salary|M|Subquery|Return NULL when absent.
+employees-whose-manager-left-the-company|I|NOT IN subquery|Manager id missing from the table.
+investments-in-2016|I|Window or subquery|Shared value, unique location.
+friend-requests-ii-who-has-the-most-friends|I|UNION ALL with CTE|Count both directions.
+customer-placing-the-largest-number-of-orders|O|ORDER BY count|Group and take the top one.
+## CASE Statements
+swap-sex-of-employees|M|UPDATE with CASE|One statement, no temp table.
+triangle-judgement|I|CASE|Check all three inequalities.
+tree-node|I|CASE with subquery|Root, inner or leaf.
+exchange-seats|I|CASE and window|Swap neighbouring ids.
+count-salary-categories|O|UNION of counts|Keep empty categories.
+monthly-transactions-i|I|Conditional SUM|Group by month and country.
+## Window and Ranking Functions
+rank-scores|M|DENSE_RANK|No gaps in ranks.
+nth-highest-salary|M|DENSE_RANK or OFFSET|Handle N beyond the range.
+department-highest-salary|M|Partitioned max|Keep ties.
+department-top-three-salaries|M|DENSE_RANK per partition|Filter rank <= 3.
+consecutive-numbers|I|LAG and LEAD|Three equal in a row.
+last-person-to-fit-in-the-bus|I|Running SUM|Window ordered by turn.
+restaurant-growth|I|Moving window|Seven day rolling sum.
+game-play-analysis-iv|I|MIN window and dates|Login the day after the first.
+product-sales-analysis-iii|I|RANK by year|Keep all rows of the first year.
+human-traffic-of-stadium|O|Gaps and islands|id minus row_number groups runs.
+trips-and-users|O|Join and ratio|Exclude banned users on both sides.
+## Date and String Functions
+user-activity-for-the-past-30-days-i|I|Date range|Count distinct users per day.
+sales-analysis-iii|O|HAVING on dates|All sales inside the quarter.
+fix-names-in-a-table|I|String functions|Capitalise the first letter.
+group-sold-products-by-the-date|I|String aggregation|GROUP_CONCAT or STRING_AGG.
+patients-with-a-condition|O|LIKE|Match the prefix at a word boundary.
+find-users-with-valid-e-mails|O|Regular expression|Anchor the pattern.
+## Data Modification
+delete-duplicate-emails|M|DELETE with self join|Keep the smallest id.

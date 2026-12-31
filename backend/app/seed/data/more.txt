@@ -1,0 +1,173 @@
+# sysdesign|Low-Level Design|lld
+## Foundations
+OOP Design|Identify nouns as classes, verbs as methods, then assign responsibilities.|How do you start an LLD round? => Clarify requirements, list entities, relationships, then key flows.
+SOLID in Design|Apply SOLID to keep designs open to extension.|Which principle does Strategy support? => Open-closed.
+UML Basics|Class diagrams show associations, inheritance and composition; sequence diagrams show calls over time.|How is composition drawn? => A filled diamond at the owner.
+## Design Patterns
+Singleton|One instance with global access; watch thread safety and testability.|Make it thread safe in Java. => Use an enum or a static holder class.
+Factory|Delegate object creation so callers depend on an interface.|Factory Method vs Abstract Factory? => One product via subclassing versus families of related products.
+Strategy|Swap algorithms behind a common interface.|Example? => Different pricing or parking fee rules.
+Observer|Subscribers are notified when a subject changes.|What is a risk? => Memory leaks from forgotten subscriptions.
+Builder|Construct complex objects step by step.|When to use it? => Many optional parameters.
+Adapter|Convert one interface into another that clients expect.|Example? => Wrapping a third-party payment SDK.
+Decorator|Wrap an object to add behaviour without subclassing.|Example? => Java I/O streams.
+# sysdesign|High-Level Design|hld
+## Basics
+Client-Server Architecture|Clients request, servers respond; keep app servers stateless.|Why stateless servers? => Any instance can serve any request.
+Horizontal and Vertical Scaling|Add machines versus add resources to one machine.|Limit of vertical scaling? => Hardware ceiling and single point of failure.
+Load Balancing|Spread requests by round robin, least connections or hashing; health-check targets.|L4 vs L7? => L4 routes by connection; L7 can route by URL and headers.
+## Data
+Caching|Keep hot data close; choose cache-aside, write-through or write-back and an eviction policy.|What is a cache stampede? => Many misses hit the database at once; use locks or jittered TTLs.
+Redis|In-memory data structure store for caching, counters, locks and queues.|How does it persist? => RDB snapshots and the append-only file.
+Database Replication|Copies data to followers for reads and failover.|What is replication lag? => Followers trail the leader, so reads may be stale.
+Sharding|Split data across databases by a shard key.|What makes a good shard key? => High cardinality and even load.
+CAP Theorem|Under a network partition a system chooses consistency or availability.|Is it always a trade-off? => Only during partitions; otherwise latency versus consistency (PACELC).
+Consistency Models|Strong, causal, read-your-writes and eventual.|Where is eventual fine? => Like counts and feeds.
+## Messaging and Delivery
+Message Queues|Decouple producers and consumers and absorb spikes.|How to handle duplicates? => Make consumers idempotent.
+Kafka Fundamentals|Partitioned append-only log with consumer groups and offsets.|What ordering is guaranteed? => Per partition only.
+CDN|Edge caches serve static content near users.|Push vs pull CDN? => You upload ahead versus fetched on first request.
+Rate Limiting|Token bucket, leaky bucket or sliding window.|Where to store counters across servers? => A shared store such as Redis with atomic operations.
+## Architecture
+API Gateways|A single entry point for auth, routing and limits.|Risk? => It can become a bottleneck.
+Microservices|Independently deployable services that own their data.|Main cost? => Distributed failures, tracing and data consistency.
+Monolith vs Microservices|Start simple; split when team and scale justify it.|What is a modular monolith? => One deployable with strict internal boundaries.
+REST vs GraphQL|Fixed resource endpoints versus client-shaped queries.|GraphQL pitfall? => N+1 resolver queries and harder caching.
+Authentication and Authorization|Who you are versus what you may do.|Where enforce authorization? => On the server for every resource access.
+JWT and OAuth|JWT is a signed token; OAuth 2 delegates access; OpenID Connect adds identity.|JWT drawback? => Hard to revoke before expiry.
+WebSockets at Scale|Persistent connections need connection routing and a pub/sub backplane.|How deliver across servers? => Publish through a broker to the server holding the socket.
+Observability|Logs, metrics and traces.|What are the golden signals? => Latency, traffic, errors, saturation.
+# aiml|Machine Learning|ml
+## Learning Types
+Supervised Learning|Learn a mapping from labelled examples.|Classification vs regression? => Discrete labels versus continuous values.
+Unsupervised Learning|Find structure without labels.|Give two tasks. => Clustering and dimensionality reduction.
+Reinforcement Learning Basics|An agent learns a policy from rewards.|Exploration vs exploitation? => Trying new actions versus using the best known one.
+## Algorithms
+Linear Regression|Fit weights minimising squared error.|Key assumptions? => Linearity, independent errors, constant variance, little multicollinearity.
+Logistic Regression|Sigmoid of a linear score trained with log loss.|Why not MSE? => It is non-convex with sigmoid and gives weak gradients.
+Decision Trees|Split on features to reduce Gini or entropy.|Why do they overfit? => Deep trees memorise; limit depth or prune.
+Random Forest|Bagged trees with random feature subsets.|Why does it reduce variance? => Averaging decorrelated trees.
+K-Nearest Neighbours|Predict from the closest training points.|Why scale features? => Distance is dominated by large ranges.
+Support Vector Machines|Maximise the margin; kernels give nonlinear boundaries.|What are support vectors? => Points that define the margin.
+Naive Bayes|Bayes rule with feature independence.|What is Laplace smoothing? => Add counts so unseen words do not zero the probability.
+K-means|Alternate assignment and centroid update.|How pick k? => Elbow method or silhouette score.
+PCA|Project onto directions of maximum variance.|Must you standardise? => Usually yes when scales differ.
+Gradient Descent|Step against the gradient; batch, stochastic, mini-batch.|Effect of a large learning rate? => Divergence or oscillation.
+## Generalisation
+Bias and Variance|Error from wrong assumptions versus sensitivity to data.|Which does more data help? => Variance.
+Overfitting and Underfitting|Memorising noise versus missing the pattern.|How detect overfitting? => Training score far above validation score.
+Regularization|L1, L2, dropout and early stopping limit complexity.|L1 vs L2? => L1 gives sparsity; L2 shrinks smoothly.
+Cross-validation|k-fold estimates generalisation.|Why stratify? => Keep class ratios in each fold.
+Hyperparameter Tuning|Grid, random or Bayesian search on validation data.|Why keep a test set aside? => To get an unbiased final estimate.
+## Data
+Data Preprocessing|Clean, encode and scale; fit transforms on training data only.|What is data leakage? => Test or future information influencing training.
+Missing Values|Drop or impute with indicators.|When is median better than mean? => Skewed data.
+Outliers|Detect with IQR or z-score; investigate before removing.|Which metric resists outliers? => MAE.
+Feature Engineering|Create informative inputs from raw data.|Give an example. => Day of week from a timestamp.
+Feature Selection|Filter, wrapper and embedded methods.|Embedded example? => Lasso.
+## Evaluation
+Confusion Matrix|TP, FP, FN, TN counts.|Type I error is which? => False positive.
+Precision, Recall and F1|Precision = TP/(TP+FP); recall = TP/(TP+FN); F1 is their harmonic mean.|Numerical: TP 8, FP 2, FN 8. => Precision 0.8, recall 0.5, F1 0.615.
+ROC-AUC|Probability a random positive is ranked above a random negative.|When prefer PR curves? => Heavy class imbalance.
+Regression Metrics|MAE, MSE, RMSE and R squared.|Can R squared be negative? => Yes, when worse than predicting the mean.
+# aiml|Deep Learning|dl
+## Networks
+Neural Networks|Layers of weighted sums with nonlinearities.|Why nonlinearity? => Stacked linear layers collapse into one.
+Activation Functions|ReLU, sigmoid, tanh, GELU, softmax.|Dying ReLU? => Units stuck at zero; Leaky ReLU helps.
+Forward Propagation|Compute outputs layer by layer.|Shape of weights for 4 inputs to 3 units? => 3 by 4.
+Backpropagation|Chain rule computes gradients from output to input.|Why do gradients vanish? => Repeated small derivatives; use ReLU, residuals, normalisation.
+Loss Functions|Cross-entropy for classes, MSE or MAE for regression.|Loss with softmax? => Categorical cross-entropy.
+Optimizers|SGD, momentum, RMSProp, Adam, AdamW.|What does AdamW change? => Decouples weight decay from the gradient update.
+## Architectures
+CNN|Shared convolution filters exploit spatial locality.|Output size formula? => (W - K + 2P)/S + 1.
+RNN|Recurrent state processes sequences.|Main limitation? => Long-range dependencies and no parallelism.
+LSTM|Gates control what to keep, forget and output.|Name the gates. => Forget, input, output.
+Attention|Weight values by query-key similarity.|Formula? => softmax(QK^T / sqrt(d)) V.
+Transformers|Stacked self-attention and feed-forward blocks with positional information.|Why multi-head? => Attend to different relationships at once.
+# aiml|Generative AI|genai
+## LLMs
+LLM Fundamentals|Large transformers trained to predict the next token.|What does temperature do? => Sharpens or flattens the sampling distribution.
+Tokenization|Text is split into subword units such as BPE.|Why subwords? => Handle rare words with a bounded vocabulary.
+Embeddings|Dense vectors where closeness reflects meaning.|Common similarity measure? => Cosine similarity.
+Prompt Engineering|Clear instructions, context, examples and output format.|What is few-shot prompting? => Including worked examples in the prompt.
+Fine-tuning|Continue training on task data.|Fine-tune or RAG? => RAG for changing facts; fine-tune for behaviour and format.
+LoRA|Train small low-rank adapters instead of all weights.|Benefit? => Far less memory and tiny checkpoints.
+Hallucinations|Fluent but unsupported output.|How reduce them? => Grounding, citations, verification and allowing I don't know.
+## Systems
+Vector Databases|Index embeddings for approximate nearest neighbour search.|Name an index type. => HNSW.
+RAG|Retrieve relevant chunks and give them to the model.|What to evaluate? => Retrieval recall and answer faithfulness separately.
+AI Agents|A model loop that plans and calls tools.|Main safeguards? => Limited permissions, step budgets and human approval for risky actions.
+LangChain Fundamentals|Composable prompts, models, retrievers and tools.|When skip a framework? => Simple single calls where direct API use is clearer.
+Model Evaluation for LLMs|Fixed test sets, rubrics, human and model grading.|Why a golden set? => Catch regressions when prompts or models change.
+LLM Deployment Basics|Batching, streaming, caching, quantisation, monitoring.|What is quantisation? => Lower precision weights to save memory and time.
+# aiml|Practical AI/ML|practical
+## Tooling
+Python for ML|Comprehensions, generators, virtual environments, typing.|Exercise: write a generator yielding mini-batches. => Slice the data by batch size and yield.
+NumPy|Vectorised arrays and broadcasting.|Exercise: standardise columns of a matrix. => (X - X.mean(0)) / X.std(0).
+Pandas|DataFrames, groupby, merge, missing data.|Exercise: top category by revenue. => df.groupby('cat').revenue.sum().idxmax().
+Matplotlib|Figures, axes and common plots.|Exercise: plot train and validation loss. => Two lines on one axis with a legend.
+Scikit-learn|Estimators, pipelines, metrics.|Why use Pipeline? => It prevents leakage during cross-validation.
+PyTorch|Tensors, autograd, modules, training loop.|Order in a training step? => zero_grad, forward, loss, backward, step.
+## Production
+Model Training Pipelines|Reproducible data, features, training and evaluation.|What must be versioned? => Code, data, config and model.
+FastAPI Model Deployment|Load once at startup and validate inputs with Pydantic.|Exercise: expose a /predict endpoint. => POST a typed body and return the prediction.
+Docker for ML|Package model and dependencies reproducibly.|Keep images small how? => Slim base, multi-stage build, ignore data.
+MLOps Fundamentals|CI/CD, registry, monitoring and drift detection.|What is data drift? => Input distribution changes after deployment.
+Project Interview: Explain your best ML project|Cover problem, data, baseline, model, metric, results and failures.|Why that metric? => Tie it to the cost of each error type.
+Project Interview: What would you improve|Show judgement about data, evaluation and deployment.|How would you detect failure in production? => Monitor inputs, outputs and delayed labels.
+# lang|C++|cpp
+## Essentials
+C++ Syntax and Data Types|Types, references, const, auto and range-for.|Reference vs pointer? => A reference cannot be null or reseated.
+C++ Functions|Pass by value, reference and const reference; lambdas.|When pass const&? => Large objects you do not modify.
+C++ STL Collections|vector, unordered_map, set, priority_queue, deque.|map vs unordered_map? => Ordered O(log n) versus hashed O(1) average.
+C++ OOP and Exceptions|Classes, virtual functions, RAII, try and catch.|What is RAII? => Resources are tied to object lifetime.
+C++ Memory and Pointers|Stack, heap, smart pointers, move semantics.|unique_ptr vs shared_ptr? => Sole ownership versus reference counting.
+C++ Multithreading|std::thread, mutex, lock_guard, atomic.|Why lock_guard? => Unlocks automatically on scope exit.
+## Practice
+C++ Output Prediction: integer division|int a=7,b=2; cout << a/b << " " << a%b << " " << -7/2;|What prints? => 3 1 -3 (division truncates toward zero).
+C++ Output Prediction: virtual call|struct A{virtual void f(){cout<<"A";}}; struct B:A{void f() override{cout<<"B";}}; A* p=new B; p->f();|What prints? => B.
+C++ Common Mistakes|Overflow in int sums, invalidated iterators, missing virtual destructor, unsigned size()-1.|Why is v.size()-1 risky on an empty vector? => It wraps to a huge unsigned value.
+# lang|Python|python
+## Essentials
+Python Syntax and Data Types|Dynamic typing, mutability, slicing, comprehensions.|Mutable vs immutable examples? => list and dict versus int, str, tuple.
+Python Functions|Default arguments, *args, **kwargs, closures, decorators.|Why avoid def f(a=[])? => The default list is shared across calls.
+Python Collections|list, dict, set, deque, Counter, heapq.|dict ordering? => Insertion ordered since 3.7.
+Python OOP and Exceptions|Dunder methods, properties, context managers, try/except/else/finally.|is vs ==? => Identity versus equality.
+Python Memory Management|Reference counting plus a cycle collector.|What does weakref do? => References without keeping the object alive.
+Python Multithreading|threading, multiprocessing, asyncio and the GIL.|When use processes? => CPU-bound work on the standard GIL build.
+## Practice
+Python Output Prediction: default list|def f(x, a=[]): a.append(x); return a  then print(f(1)); print(f(2))|What prints? => [1] then [1, 2].
+Python Output Prediction: late binding|fs=[lambda: i for i in range(3)]; print([f() for f in fs])|What prints? => [2, 2, 2].
+Python Common Mistakes|Mutating while iterating, shallow copies of nested lists, recursion limit.|What does [[0]*2]*2 create? => Two references to one inner list.
+# lang|Java|java
+## Essentials
+Java Syntax and Data Types|Primitives, wrappers, strings, autoboxing.|Why are strings immutable? => Safety, pooling and cached hash codes.
+Java Methods and Generics|Pass-by-value, overloading, type erasure.|Is Java pass-by-reference? => No; references are passed by value.
+Java Collections|ArrayList, HashMap, TreeMap, ArrayDeque, PriorityQueue.|How does HashMap handle collisions? => Chaining, treeified when a bin grows large.
+Java OOP and Exceptions|Interfaces, records, try-with-resources.|equals and hashCode contract? => Equal objects must have equal hash codes.
+Java Memory Management|Heap, stack, generational garbage collection.|Can Java leak memory? => Yes, through lingering references.
+Java Multithreading|Thread, Runnable, ExecutorService, synchronized, volatile.|What does volatile guarantee? => Visibility and ordering, not atomicity of compound actions.
+## Practice
+Java Output Prediction: Integer cache|Integer a=127,b=127,c=128,d=128; System.out.println((a==b)+" "+(c==d));|What prints? => true false with default JVM settings.
+Java Output Prediction: finally|static int f(){ try { return 1; } finally { System.out.print("F"); } }  System.out.print(f());|What prints? => F1.
+Java Common Mistakes|Comparing strings with ==, int overflow, modifying a list during for-each.|Which exception for the last? => ConcurrentModificationException.
+# lang|JavaScript|javascript
+## Essentials
+JavaScript Syntax and Data Types|let, const, primitives, coercion.|== vs ===? => === does not coerce.
+JavaScript Functions|Closures, this binding, arrow functions.|What is a closure? => A function retaining its lexical scope.
+JavaScript Collections|Array methods, Map, Set, objects.|Map vs object? => Any key type and a size property.
+JavaScript OOP and Errors|Prototypes, classes, try/catch, rejected promises.|What is the prototype chain? => Property lookup through linked objects.
+JavaScript Async and Concurrency|Event loop, promises, async/await, workers.|Order of microtasks and timers? => Microtasks run before the next timer task.
+JavaScript Memory Management|Mark-and-sweep garbage collection.|Common leak? => Forgotten intervals and listeners.
+## Practice
+JavaScript Output Prediction: event loop|console.log(1); setTimeout(()=>console.log(2)); Promise.resolve().then(()=>console.log(3)); console.log(4);|What prints? => 1 4 3 2.
+JavaScript Output Prediction: typeof|console.log(typeof null, typeof [], typeof NaN)|What prints? => object object number.
+JavaScript Common Mistakes|sort() compares strings by default, lost this, unawaited promises.|[10,9,1].sort() gives? => [1, 10, 9].
+# cs|Interview and HR|hr
+## Behavioural
+Tell me about yourself|A 60 to 90 second story: background, strongest work, why this role.|Practise out loud. => Present, past, future in under 90 seconds.
+Explain your best project|Problem, your role, design decisions, result and lesson.|What was hardest? => Name a concrete obstacle and how you resolved it.
+Strengths and weaknesses|One strength with evidence and a real weakness with the fix in progress.|Why is a fake weakness bad? => Interviewers notice and learn nothing.
+Conflict and teamwork|Use STAR: situation, task, action, result.|Describe a disagreement. => Show listening, data and a decision.
+Why this company|Connect their product and engineering to your goals after real research.|What should you avoid? => Generic praise or salary-only reasons.
+Questions for the interviewer|Prepare two about the team, mentoring or success measures.|Give one. => What would a strong first six months look like?

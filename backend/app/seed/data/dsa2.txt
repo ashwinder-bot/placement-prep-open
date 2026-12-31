@@ -1,0 +1,279 @@
+# Arrays and Hashing
+## Array Fundamentals
+remove-duplicates-from-sorted-array|M|Two pointers|O(n)|O(1)|Keep a write index for the next unique value.
+move-zeroes|M|Two pointers|O(n)|O(1)|Swap non-zero values to the write index.
+rotate-array|I|Reversal|O(n)|O(1)|Reverse all, then reverse each part.
+plus-one|O|Array simulation|O(n)|O(1)|Propagate the carry from the end.
+next-permutation|I|Suffix reversal|O(n)|O(1)|Swap the pivot with the next larger, reverse the suffix.
+## Frequency Counting and HashMap
+two-sum|M|Hash map|O(n)|O(n)|Look up the complement before inserting.
+contains-duplicate|M|Hash set|O(n)|O(n)|Stop at the first repeat.
+majority-element|M|Boyer-Moore voting|O(n)|O(1)|Pair off different elements.
+top-k-frequent-words|O|Frequency map and heap|O(n log k)|O(n)|Order by count, then lexicographically.
+longest-consecutive-sequence|M|Hash set|O(n)|O(n)|Only start counting at numbers without a predecessor.
+find-all-numbers-disappeared-in-an-array|O|Index marking|O(n)|O(1)|Negate the value at each seen index.
+## Kadane and Stock Problems
+maximum-subarray|M|Kadane|O(n)|O(1)|Restart when the running sum drops below the current element.
+maximum-product-subarray|M|Kadane with min and max|O(n)|O(1)|A negative value swaps min and max.
+best-time-to-buy-and-sell-stock|M|Running minimum|O(n)|O(1)|Track the cheapest price so far.
+maximum-sum-circular-subarray|O|Kadane|O(n)|O(1)|Total minus the minimum subarray, unless all negative.
+## Prefix Sum and Difference Array
+range-sum-query-immutable|I|Prefix sum|O(1) per query|O(n)|Subtract two prefixes.
+product-of-array-except-self|M|Prefix and suffix|O(n)|O(1)|Left products then right products.
+subarray-sum-equals-k|M|Prefix sum and hash map|O(n)|O(n)|Count earlier prefixes equal to sum minus k.
+contiguous-array|I|Prefix balance|O(n)|O(n)|Treat 0 as -1 and find equal balances.
+corporate-flight-bookings|I|Difference array|O(n+q)|O(n)|Add at start, subtract after end, then prefix.
+car-pooling|O|Difference array|O(n+range)|O(range)|Apply passenger changes by location.
+## Sorting-based Array Problems
+sort-colors|M|Dutch national flag|O(n)|O(1)|Three pointers: low, mid, high.
+merge-intervals|M|Sort by start|O(n log n)|O(n)|Extend the last interval when they overlap.
+insert-interval|M|Interval merging|O(n)|O(n)|Add before, merge overlaps, add after.
+merge-sorted-array|M|Two pointers from end|O(m+n)|O(1)|Fill the largest first.
+largest-number|O|Custom comparator|O(n log n)|O(n)|Compare a+b with b+a.
+## Missing and Duplicate Numbers
+missing-number|M|XOR or sum|O(n)|O(1)|XOR indices with values.
+find-the-duplicate-number|M|Floyd cycle detection|O(n)|O(1)|Treat values as next pointers.
+set-mismatch|O|Index marking|O(n)|O(1)|A second visit reveals the duplicate.
+first-missing-positive|I|Cyclic placement|O(n)|O(1)|Put value v at index v-1.
+## Matrix Problems
+spiral-matrix|M|Boundary shrinking|O(m*n)|O(1)|Walk four sides and shrink.
+rotate-image|M|Transpose and reverse|O(n^2)|O(1)|Transpose, then reverse each row.
+set-matrix-zeroes|M|In-place markers|O(m*n)|O(1)|Use the first row and column as flags.
+search-a-2d-matrix-ii|I|Staircase search|O(m+n)|O(1)|Start at the top right corner.
+pascals-triangle|M|Iterative construction|O(n^2)|O(1)|Each inner value is the sum of two above.
+valid-sudoku|I|Hash sets|O(81)|O(81)|Track rows, columns and boxes.
+# Strings
+## String Manipulation
+reverse-string|M|Two pointers|O(n)|O(1)|Swap from both ends.
+reverse-words-in-a-string|M|Split and reverse|O(n)|O(n)|Collapse extra spaces.
+roman-to-integer|I|Single pass|O(n)|O(1)|Subtract when a smaller symbol precedes a larger one.
+string-to-integer-atoi|I|Parsing|O(n)|O(1)|Handle spaces, sign and overflow.
+add-binary|O|Carry simulation|O(n)|O(n)|Process from the end.
+multiply-strings|O|Grade school multiplication|O(m*n)|O(m+n)|Digit i times digit j lands at i+j+1.
+## Palindrome and Anagram
+valid-palindrome|M|Two pointers|O(n)|O(1)|Skip non-alphanumerics.
+valid-palindrome-ii|I|Two pointers|O(n)|O(1)|On mismatch try skipping either side.
+valid-anagram|M|Frequency count|O(n)|O(1)|Counts must cancel to zero.
+longest-palindromic-substring|M|Expand around centre|O(n^2)|O(1)|Try odd and even centres.
+palindromic-substrings|I|Expand around centre|O(n^2)|O(1)|Count every successful expansion.
+group-anagrams|M|Hash by signature|O(n*L log L)|O(n*L)|Sorted word or letter counts as key.
+## Parentheses
+valid-parentheses|M|Stack|O(n)|O(n)|Push openers and match closers.
+generate-parentheses|I|Backtracking|O(4^n/sqrt n)|O(n)|Never let closers exceed openers.
+minimum-add-to-make-parentheses-valid|O|Counter|O(n)|O(1)|Track unmatched openers and closers.
+longest-valid-parentheses|O|Stack of indices|O(n)|O(n)|Keep the index before the current valid run.
+## String Frequency and Sliding Window
+longest-common-prefix|M|Vertical scan|O(S)|O(1)|Compare column by column.
+first-unique-character-in-a-string|M|Frequency count|O(n)|O(1)|Count, then find the first with count one.
+longest-substring-without-repeating-characters|M|Sliding window|O(n)|O(k)|Jump the left edge past the last occurrence.
+sort-characters-by-frequency|O|Bucket by frequency|O(n)|O(n)|Bucket characters by count.
+ransom-note|O|Frequency count|O(n)|O(1)|Consume magazine letters.
+## String Compression and Encoding
+string-compression|I|Two pointers|O(n)|O(1)|Write the character then its run length.
+decode-string|I|Stack|O(output)|O(n)|Push the previous string and repeat count.
+count-and-say|O|Run length encoding|O(total length)|O(length)|Describe the previous term.
+encode-and-decode-tinyurl|O|Hashing|O(1)|O(n)|Map ids to long URLs.
+## Pattern Matching and String Hashing
+find-the-index-of-the-first-occurrence-in-a-string|M|KMP|O(m+n)|O(m)|Build the longest prefix suffix array.
+repeated-substring-pattern|I|KMP prefix function|O(n)|O(n)|Period is n minus the last LPS value.
+repeated-dna-sequences|I|Rolling hash|O(n)|O(n)|Encode each window of length 10.
+longest-duplicate-substring|O|Binary search with rolling hash|O(n log n)|O(n)|Binary search the length.
+@https://www.geeksforgeeks.org/dsa/rabin-karp-algorithm-for-pattern-searching/|Rabin-Karp Pattern Search|Medium|I|Rolling hash|O(n+m) average|O(1)|Compare hashes, verify on a match.
+@https://www.geeksforgeeks.org/dsa/z-algorithm-linear-time-pattern-searching-algorithm/|Z Algorithm Pattern Search|Medium|O|Z function|O(n+m)|O(n+m)|Reuse the rightmost matched segment.
+# Binary Search
+## Standard Binary Search
+binary-search|M|Binary search|O(log n)|O(1)|Keep the invariant on low and high.
+search-insert-position|M|Lower bound|O(log n)|O(1)|Return low when not found.
+first-bad-version|I|Binary search on predicate|O(log n)|O(1)|Find the first true.
+guess-number-higher-or-lower|O|Binary search|O(log n)|O(1)|Avoid overflow in the midpoint.
+## Lower and Upper Bound
+find-first-and-last-position-of-element-in-sorted-array|M|Lower and upper bound|O(log n)|O(1)|Search twice.
+find-smallest-letter-greater-than-target|O|Upper bound|O(log n)|O(1)|Wrap around if past the end.
+single-element-in-a-sorted-array|I|Binary search on parity|O(log n)|O(1)|Pairs shift parity after the single element.
+h-index-ii|O|Binary search|O(log n)|O(1)|Find the first index with value at least n-i.
+## Rotated Arrays and Peaks
+search-in-rotated-sorted-array|M|Modified binary search|O(log n)|O(1)|One half is always sorted.
+search-in-rotated-sorted-array-ii|O|Modified binary search|O(n) worst|O(1)|Shrink both ends on equal values.
+find-minimum-in-rotated-sorted-array|M|Binary search|O(log n)|O(1)|Compare mid with high.
+find-peak-element|M|Binary search on slope|O(log n)|O(1)|Move toward the rising side.
+peak-index-in-a-mountain-array|O|Binary search on slope|O(log n)|O(1)|Same slope idea.
+search-a-2d-matrix|I|Binary search on flattened matrix|O(log mn)|O(1)|Map index to row and column.
+## Binary Search on Answer
+sqrtx|M|Binary search on answer|O(log x)|O(1)|Largest m with m*m <= x.
+koko-eating-bananas|M|Binary search on answer|O(n log max)|O(1)|Feasible if total hours fit.
+capacity-to-ship-packages-within-d-days|M|Binary search on answer|O(n log sum)|O(1)|Range is max weight to total weight.
+minimum-number-of-days-to-make-m-bouquets|I|Binary search on answer|O(n log max)|O(1)|Count adjacent bloomed flowers.
+split-array-largest-sum|I|Binary search on answer|O(n log sum)|O(1)|Count parts needed for a limit.
+magnetic-force-between-two-balls|O|Binary search on answer|O(n log range)|O(1)|Greedily place at minimum distance.
+## Advanced Binary Search
+median-of-two-sorted-arrays|I|Partition binary search|O(log min(m,n))|O(1)|Partition so left halves hold half the elements.
+kth-smallest-element-in-a-sorted-matrix|I|Binary search on value|O(n log range)|O(1)|Count elements at most mid with a staircase.
+time-based-key-value-store|I|Upper bound|O(log n)|O(n)|Timestamps arrive in order.
+# Two Pointers and Sliding Window
+## Two Pointers
+two-sum-ii-input-array-is-sorted|M|Opposite pointers|O(n)|O(1)|Move the side that fixes the sum.
+3sum|M|Sort and two pointers|O(n^2)|O(1)|Skip duplicates.
+3sum-closest|I|Sort and two pointers|O(n^2)|O(1)|Track the smallest difference.
+4sum|I|Sort and two pointers|O(n^3)|O(1)|Fix two and search the pair.
+container-with-most-water|M|Opposite pointers|O(n)|O(1)|Move the shorter wall.
+trapping-rain-water|M|Two pointers with max|O(n)|O(1)|The smaller side max bounds the water.
+## Fixed-size Sliding Window
+maximum-average-subarray-i|M|Fixed window|O(n)|O(1)|Add the new value, drop the old.
+permutation-in-string|I|Fixed window counts|O(n)|O(1)|Compare letter counts.
+find-all-anagrams-in-a-string|I|Fixed window counts|O(n)|O(1)|Slide and record matches.
+maximum-number-of-vowels-in-a-substring-of-given-length|O|Fixed window|O(n)|O(1)|Maintain the vowel count.
+## Variable-size Sliding Window
+max-consecutive-ones|M|Running count|O(n)|O(1)|Reset on zero.
+max-consecutive-ones-iii|M|Variable window|O(n)|O(1)|Allow at most k zeros.
+longest-repeating-character-replacement|M|Variable window|O(n)|O(1)|Window length minus max frequency must be <= k.
+minimum-size-subarray-sum|I|Variable window|O(n)|O(1)|Shrink while the sum is large enough.
+fruit-into-baskets|I|At most two distinct|O(n)|O(1)|Keep counts of two types.
+minimum-window-substring|M|Variable window with counts|O(m+n)|O(k)|Shrink while all characters are covered.
+# Linked Lists
+## Basics and Design
+design-linked-list|M|Linked list design|O(n) per op|O(n)|Use a dummy head.
+design-browser-history|O|Doubly linked list|O(steps)|O(n)|Truncate forward history on visit.
+delete-node-in-a-linked-list|I|Pointer copy|O(1)|O(1)|Copy the next value and skip it.
+remove-linked-list-elements|O|Dummy node|O(n)|O(1)|A dummy simplifies head removal.
+remove-duplicates-from-sorted-list|I|Single pointer|O(n)|O(1)|Skip equal neighbours.
+## Reversal
+reverse-linked-list|M|Pointer reversal|O(n)|O(1)|Keep prev, current and next.
+reverse-linked-list-ii|I|Partial reversal|O(n)|O(1)|Move nodes to the front of the segment.
+reverse-nodes-in-k-group|I|Group reversal|O(n)|O(1)|Check k nodes exist before reversing.
+swap-nodes-in-pairs|O|Pointer rewiring|O(n)|O(1)|Use a dummy node.
+## Fast and Slow Pointers
+middle-of-the-linked-list|M|Fast and slow|O(n)|O(1)|Fast moves two steps.
+linked-list-cycle|M|Floyd cycle detection|O(n)|O(1)|Pointers meet if there is a cycle.
+linked-list-cycle-ii|I|Floyd cycle detection|O(n)|O(1)|Restart one pointer at head to find the entry.
+palindrome-linked-list|M|Reverse second half|O(n)|O(1)|Compare halves.
+remove-nth-node-from-end-of-list|M|Two pointers gap|O(n)|O(1)|Keep a gap of n.
+intersection-of-two-linked-lists|M|Pointer switching|O(m+n)|O(1)|Switch heads at the end.
+reorder-list|I|Middle, reverse, merge|O(n)|O(1)|Three standard steps.
+## Merge and Arithmetic
+merge-two-sorted-lists|M|Dummy node merge|O(m+n)|O(1)|Attach the smaller node.
+add-two-numbers|M|Carry simulation|O(max(m,n))|O(1)|Continue while a carry remains.
+sort-list|I|Merge sort on list|O(n log n)|O(log n)|Split at the middle.
+rotate-list|O|Ring and cut|O(n)|O(1)|Make a circle, cut at n-k.
+odd-even-linked-list|O|Two chains|O(n)|O(1)|Link odds then evens.
+copy-list-with-random-pointer|I|Interleave or hash map|O(n)|O(1)|Insert each copy after its original.
+## LRU Cache
+lru-cache|M|Hash map and doubly linked list|O(1)|O(capacity)|Move on access; evict from the tail.
+lfu-cache|O|Frequency lists|O(1)|O(capacity)|One ordered list per frequency.
+# Stack and Queue
+## Implementation
+implement-queue-using-stacks|M|Two stacks|O(1) amortized|O(n)|Move elements only when the out stack is empty.
+implement-stack-using-queues|M|Queue rotation|O(n) push|O(n)|Rotate after each push.
+design-circular-queue|M|Ring buffer|O(1)|O(k)|Track head and size.
+design-circular-deque|I|Ring buffer|O(1)|O(k)|Move head both ways with modulo.
+min-stack|M|Auxiliary stack|O(1)|O(n)|Store the running minimum.
+## Monotonic Stack
+next-greater-element-i|M|Monotonic stack|O(n+m)|O(n)|Pop smaller values when a larger arrives.
+next-greater-element-ii|I|Circular monotonic stack|O(n)|O(n)|Iterate twice.
+daily-temperatures|M|Monotonic stack|O(n)|O(n)|Store indices of waiting days.
+online-stock-span|M|Monotonic stack|O(1) amortized|O(n)|Absorb spans of smaller prices.
+largest-rectangle-in-histogram|M|Monotonic stack|O(n)|O(n)|Pop to fix the width of each bar.
+remove-k-digits|I|Greedy stack|O(n)|O(n)|Pop larger digits first.
+asteroid-collision|I|Stack simulation|O(n)|O(n)|Collide only right mover with left mover.
+sum-of-subarray-minimums|I|Previous and next smaller|O(n)|O(n)|Count subarrays where each element is the minimum.
+final-prices-with-a-special-discount-in-a-shop|M|Next smaller element|O(n)|O(n)|Pop when a smaller or equal price appears.
+## Sliding Window Maximum
+sliding-window-maximum|M|Monotonic deque|O(n)|O(k)|Drop smaller values from the back.
+## Expression Evaluation
+evaluate-reverse-polish-notation|M|Stack evaluation|O(n)|O(n)|Pop two operands per operator.
+basic-calculator-ii|I|Precedence stack|O(n)|O(n)|Apply multiply and divide immediately.
+basic-calculator|O|Stack with signs|O(n)|O(n)|Save sign and total at parentheses.
+@https://www.geeksforgeeks.org/dsa/convert-infix-expression-to-postfix-expression/|Infix to Postfix Conversion|Medium|I|Operator stack|O(n)|O(n)|Pop operators of higher or equal precedence.
+@https://www.geeksforgeeks.org/dsa/convert-infix-prefix-notation/|Infix to Prefix Conversion|Medium|O|Operator stack|O(n)|O(n)|Reverse, convert, reverse again.
+# Heap and Priority Queue
+## Heap Basics
+@https://www.geeksforgeeks.org/dsa/binary-heap/|Implement Min Heap and Max Heap|Medium|M|Binary heap|O(log n) per op|O(n)|Sift up on insert, sift down on removal.
+sort-an-array|M|Heap sort or merge sort|O(n log n)|O(1)|Build a heap, then extract repeatedly.
+last-stone-weight|M|Max heap|O(n log n)|O(n)|Smash the two largest.
+relative-ranks|O|Sorting or heap|O(n log n)|O(n)|Rank by descending score.
+## Top K
+kth-largest-element-in-an-array|M|Min heap or quickselect|O(n log k)|O(k)|Keep the k largest.
+kth-largest-element-in-a-stream|I|Min heap|O(log k)|O(k)|The heap top is the answer.
+top-k-frequent-elements|M|Heap or bucket sort|O(n)|O(n)|Bucket by frequency.
+k-closest-points-to-origin|M|Max heap of size k|O(n log k)|O(k)|Compare squared distances.
+## Merge and Two Heaps
+merge-k-sorted-lists|M|Min heap merge|O(N log k)|O(k)|Heap holds one head per list.
+find-median-from-data-stream|M|Two heaps|O(log n)|O(n)|Balance a max heap and a min heap.
+find-k-pairs-with-smallest-sums|O|Min heap frontier|O(k log k)|O(k)|Expand the next index only when popped.
+smallest-range-covering-elements-from-k-lists|O|Heap with max tracking|O(N log k)|O(k)|Advance the list holding the minimum.
+## Scheduling
+task-scheduler|M|Greedy counting or heap|O(n)|O(1)|The most frequent task shapes the schedule.
+reorganize-string|I|Max heap greedy|O(n log k)|O(k)|Place the two most frequent alternately.
+single-threaded-cpu|O|Sort and heap|O(n log n)|O(n)|Push available tasks by time.
+ipo|O|Two heaps greedy|O(n log n)|O(n)|Unlock affordable projects, take the most profitable.
+# Recursion and Backtracking
+## Recursion Fundamentals
+powx-n|M|Divide and conquer|O(log n)|O(log n)|Square the half power.
+k-th-symbol-in-grammar|O|Recursion|O(n)|O(n)|Derive from the parent symbol.
+find-the-winner-of-the-circular-game|I|Josephus recurrence|O(n)|O(1)|f(i) = (f(i-1)+k) mod i.
+count-good-numbers|O|Fast exponentiation|O(log n)|O(1)|Multiply the choices per position pair.
+## Subsequences and Subsets
+subsets|M|Include or exclude|O(n*2^n)|O(n)|Two branches per element.
+subsets-ii|I|Backtracking with skip|O(n*2^n)|O(n)|Sort and skip duplicate siblings.
+is-subsequence|M|Two pointers|O(n)|O(1)|Advance the needle on a match.
+letter-case-permutation|O|Backtracking|O(n*2^n)|O(n)|Branch on letters only.
+## Permutations and Combinations
+permutations|M|Backtracking|O(n*n!)|O(n)|Swap or use a visited array.
+permutations-ii|I|Backtracking with skip|O(n*n!)|O(n)|Skip an unused equal predecessor.
+combinations|I|Backtracking|O(k*C(n,k))|O(k)|Prune when too few remain.
+combination-sum|M|Backtracking with reuse|O(2^t)|O(t)|Stay on the index to reuse it.
+combination-sum-ii|I|Backtracking with skip|O(2^n)|O(n)|Each item once, skip duplicates.
+letter-combinations-of-a-phone-number|M|Backtracking|O(4^n)|O(n)|One level per digit.
+## Constraint Search
+n-queens|M|Backtracking with sets|O(n!)|O(n)|Track columns and both diagonals.
+sudoku-solver|I|Backtracking|exponential|O(81)|Fill the most constrained cell first.
+word-search|M|Grid backtracking|O(mn*4^L)|O(L)|Mark visited and restore.
+palindrome-partitioning|M|Backtracking|O(n*2^n)|O(n)|Cut only after palindromic prefixes.
+restore-ip-addresses|O|Backtracking|O(1)|O(1)|Four segments of 1 to 3 digits.
+@https://www.geeksforgeeks.org/dsa/rat-in-a-maze/|Rat in a Maze|Medium|M|Grid backtracking|O(4^(n^2))|O(n^2)|Mark, explore, unmark.
+# Greedy Algorithms
+## Scheduling and Knapsack
+@https://www.geeksforgeeks.org/dsa/activity-selection-problem-greedy-algo-1/|Activity Selection|Medium|M|Sort by finish time|O(n log n)|O(1)|Always take the earliest finishing activity.
+@https://www.geeksforgeeks.org/dsa/fractional-knapsack-problem/|Fractional Knapsack|Medium|M|Sort by value per weight|O(n log n)|O(1)|Take the best ratio first.
+@https://www.geeksforgeeks.org/dsa/job-sequencing-problem/|Job Sequencing with Deadlines|Medium|M|Greedy with DSU|O(n log n)|O(n)|Highest profit into the latest free slot.
+assign-cookies|O|Sort and two pointers|O(n log n)|O(1)|Smallest cookie that satisfies.
+lemonade-change|O|Greedy|O(n)|O(1)|Give a ten before fives.
+## Jumps and Circuits
+jump-game|M|Farthest reach|O(n)|O(1)|Fail if the index passes the reach.
+jump-game-ii|M|Greedy levels|O(n)|O(1)|Jump when the current range ends.
+gas-station|M|Reset start|O(n)|O(1)|Restart after a negative tank.
+candy|I|Two passes|O(n)|O(n)|Satisfy left then right neighbours.
+## Intervals and Meetings
+non-overlapping-intervals|M|Sort by end|O(n log n)|O(1)|Keep the earliest ending.
+minimum-number-of-arrows-to-burst-balloons|I|Sort by end|O(n log n)|O(1)|Shoot at each earliest end.
+meeting-rooms|M|Sort intervals|O(n log n)|O(1)|Any overlap means no.
+meeting-rooms-ii|M|Sweep line or heap|O(n log n)|O(n)|Count concurrent meetings.
+@https://www.geeksforgeeks.org/dsa/minimum-number-platforms-required-railwaybus-station/|Minimum Platforms|Medium|M|Sweep line|O(n log n)|O(1)|Sort arrivals and departures separately.
+partition-labels|I|Last occurrence|O(n)|O(1)|Extend the cut to each letter's last position.
+## Greedy Strings and Numbers
+valid-parenthesis-string|I|Range of open counts|O(n)|O(1)|Track min and max possible opens.
+maximum-units-on-a-truck|O|Sort by value|O(n log n)|O(1)|Load densest boxes first.
+# Sorting, Bit Manipulation and Mathematics
+## Sorting Algorithms
+@https://www.geeksforgeeks.org/dsa/bubble-sort-algorithm/|Bubble Sort|Easy|M|Adjacent swaps|O(n^2)|O(1)|Stop early when no swaps happen.
+@https://www.geeksforgeeks.org/dsa/selection-sort-algorithm-2/|Selection Sort|Easy|M|Select minimum|O(n^2)|O(1)|Not stable; minimum number of swaps.
+@https://www.geeksforgeeks.org/dsa/insertion-sort-algorithm/|Insertion Sort|Easy|M|Insert into sorted prefix|O(n^2)|O(1)|Fast on nearly sorted data.
+@https://www.geeksforgeeks.org/dsa/merge-sort/|Merge Sort|Medium|M|Divide and conquer|O(n log n)|O(n)|Stable; merge two sorted halves.
+@https://www.geeksforgeeks.org/dsa/quick-sort-algorithm/|Quick Sort|Medium|M|Partitioning|O(n log n) average|O(log n)|Random pivot avoids the quadratic case.
+@https://www.geeksforgeeks.org/dsa/heap-sort/|Heap Sort|Medium|M|Binary heap|O(n log n)|O(1)|Build a max heap, then swap the root out.
+@https://www.geeksforgeeks.org/dsa/counting-sort/|Counting Sort|Easy|I|Counting|O(n+k)|O(k)|Works for a small value range.
+@https://www.geeksforgeeks.org/dsa/complete-guide-on-complexity-analysis/|Time and Space Complexity Analysis|Easy|M|Asymptotic analysis|-|-|Practise deriving bounds from loops and recurrences.
+## Bit Manipulation
+single-number|M|XOR|O(n)|O(1)|Pairs cancel.
+single-number-ii|I|Bit counting|O(n)|O(1)|Count each bit modulo 3.
+single-number-iii|I|XOR partition|O(n)|O(1)|Split by a differing bit.
+number-of-1-bits|M|n & (n-1)|O(bits set)|O(1)|Clear the lowest set bit.
+counting-bits|I|DP on bits|O(n)|O(1)|bits[i] = bits[i>>1] + (i&1).
+power-of-two|M|Bit test|O(1)|O(1)|n > 0 and n & (n-1) == 0.
+sum-of-two-integers|I|XOR and carry|O(32)|O(1)|XOR adds, AND gives the carry.
+## Mathematics
+find-greatest-common-divisor-of-array|M|Euclid|O(n+log m)|O(1)|gcd(a,b) = gcd(b, a mod b).
+count-primes|M|Sieve of Eratosthenes|O(n log log n)|O(n)|Start crossing at p*p.
+factorial-trailing-zeroes|I|Count factors of five|O(log n)|O(1)|Divide by 5 repeatedly.
+palindrome-number|I|Digit reversal|O(log n)|O(1)|Reverse only half.
+reverse-integer|I|Digit manipulation|O(log n)|O(1)|Check overflow before multiplying.
+happy-number|I|Cycle detection|O(log n)|O(1)|Fast and slow on digit squares.
