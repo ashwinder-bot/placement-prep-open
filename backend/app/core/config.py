@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     group_size: int = 50
     signup_code: str = ""
     open_signup: bool = False  # let anyone create an account in production
+    check_email_domain: bool = True  # refuse sign-ups from domains that cannot receive mail
     cookie_secure: bool | None = None
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
     app_timezone: str = "Asia/Kolkata"

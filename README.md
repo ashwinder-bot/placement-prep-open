@@ -151,7 +151,7 @@ See `.env.example`.
 
 * At signup each student gets a **recovery code**, shown once. **Forgot password** on the sign-in screen uses it
   to set a new password, so no email service is needed. Accounts made earlier can create one in Settings.
-* **Two-step sign-in** with an authenticator app can be turned on in Settings.
+* **Two-step sign-in** with an authenticator app has its own Authenticator page and is offered right after signup.
 * If someone loses both, an administrator with database access runs
   `python -m app.seed.reset_password student@example.com`.
 * Students can delete their account in Settings. This removes their data, including mock interview records in

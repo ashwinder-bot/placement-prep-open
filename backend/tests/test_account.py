@@ -3,6 +3,7 @@ import time
 from conftest import make_client, register
 
 from app.core import totp
+from app.core.config import get_settings
 
 
 def login(email="alice@example.com", password="password123", **extra):
@@ -46,3 +47,9 @@ def test_deleting_an_account_removes_only_that_student(alice, bob):
     assert alice.post("/api/auth/delete-account", json={"password": "password123"}).status_code == 204
     again = register("Alice")
     assert again.get("/api/dashboard").status_code == 200
+
+
+def test_signup_refuses_a_domain_that_cannot_receive_mail(monkeypatch):
+    monkeypatch.setattr(get_settings(), "check_email_domain", True)
+    body = {"name": "Eve", "email": "eve@example.com", "password": "password123"}  # example.com publishes a null MX
+    assert make_client().post("/api/auth/register", json=body).status_code == 422

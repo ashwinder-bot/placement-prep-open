@@ -1,5 +1,6 @@
 import { CalendarDays, Repeat, Trophy, Users } from "lucide-react";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import RecoveryCode from "../components/RecoveryCode";
 import { ErrorBox } from "../components/ui";
 import { useApi } from "../hooks/useApi";
@@ -26,6 +27,7 @@ export default function Login({ onLogin }: { onLogin: (user: User) => void }) {
   const [issued, setIssued] = useState<User & { recovery_code: string }>();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const navigate = useNavigate();
   const config = useApi<{ signup_code_required: boolean }>("/config");
   const set = (key: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement>) => setForm({ ...form, [key]: e.target.value });
   const go = (next: Mode) => { setMode(next); setError(""); setNeedOtp(false); setForm({ ...form, password: "", otp: "" }); };
@@ -36,7 +38,7 @@ export default function Login({ onLogin }: { onLogin: (user: User) => void }) {
     setError("");
     const { name, email, password, invite_code, signup_code, recovery_code, otp } = form;
     try {
-      if (mode === "signin") onLogin(await api.post<User>("/auth/login", { email, password, otp }));
+      if (mode === "signin") onLogin(await api.post<User>("/auth/login", { email, password, otp: otp.replace(/\s/g, "") }));
       else setIssued(await api.post<User & { recovery_code: string }>(
         mode === "register" ? "/auth/register" : "/auth/reset",
         mode === "register" ? { name, email, password, invite_code, signup_code } : { email, recovery_code, new_password: password }));
@@ -60,7 +62,22 @@ export default function Login({ onLogin }: { onLogin: (user: User) => void }) {
       <main className="flex items-center justify-center p-4">
         <div className="fade-in w-full max-w-sm rounded-2xl border border-line bg-panel p-6">
           <div className="mb-4 flex items-center gap-2 font-semibold lg:hidden"><Users size={18} className="text-accent" />Placement Prep</div>
-          {issued ? <RecoveryCode code={issued.recovery_code} onDone={() => onLogin(issued)} /> : (
+          {issued ? <RecoveryCode code={issued.recovery_code} onDone={() => { if (mode === "register") navigate("/authenticator"); onLogin(issued); }} /> : (
+            needOtp ? (
+            <form onSubmit={submit} className="space-y-3">
+              <div>
+                <h1 className="text-xl font-semibold">Enter your code</h1>
+                <p className="mt-1 text-sm text-muted">Open your authenticator app and type the 6-digit code for {form.email}.</p>
+              </div>
+              <label className="block text-sm">Authenticator code<input className="input text-center text-xl tracking-widest" required autoFocus inputMode="numeric" autoComplete="one-time-code" maxLength={7} value={form.otp} onChange={set("otp")} /></label>
+              {error && <ErrorBox message={error} />}
+              <button className="btn btn-primary w-full !py-2" disabled={busy}>{busy ? "Please wait..." : "Verify and sign in"}</button>
+              <div className="flex justify-between text-sm text-accent">
+                <button type="button" className="cursor-pointer" onClick={() => go("signin")}>Back</button>
+                <button type="button" className="cursor-pointer" onClick={() => go("reset")}>Lost your phone?</button>
+              </div>
+            </form>
+          ) : (
             <form onSubmit={submit} className="space-y-3">
               <div>
                 <h1 className="text-xl font-semibold">{HEADINGS[mode][0]}</h1>
@@ -77,7 +94,6 @@ export default function Login({ onLogin }: { onLogin: (user: User) => void }) {
                 <input id="password" className="input" type={show ? "text" : "password"} required minLength={mode === "signin" ? 1 : 8} value={form.password} onChange={set("password")} autoComplete={mode === "signin" ? "current-password" : "new-password"} />
                 {mode !== "signin" && <span className="text-xs text-muted">At least 8 characters.</span>}
               </div>
-              {needOtp && <label className="block text-sm">Authenticator code<input className="input" required autoFocus inputMode="numeric" autoComplete="one-time-code" placeholder="6 digits" value={form.otp} onChange={set("otp")} /></label>}
               {mode === "register" && <>
                 {config.data?.signup_code_required && <label className="block text-sm">Signup code<input className="input" required value={form.signup_code} onChange={set("signup_code")} /></label>}
                 <label className="block text-sm">Group invite code <span className="text-muted">(empty to start a new group)</span><input className="input" value={form.invite_code} onChange={set("invite_code")} /></label>
@@ -92,7 +108,7 @@ export default function Login({ onLogin }: { onLogin: (user: User) => void }) {
                 {mode === "signin" && <button type="button" className="cursor-pointer" onClick={() => go("reset")}>Forgot password?</button>}
               </div>
             </form>
-          )}
+          ))}
         </div>
       </main>
     </div>

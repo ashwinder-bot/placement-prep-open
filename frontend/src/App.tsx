@@ -20,6 +20,7 @@ const Analytics = lazy(() => import("./pages/Analytics"));
 const Compare = lazy(() => import("./pages/Compare"));
 const Readiness = lazy(() => import("./pages/Readiness"));
 const Settings = lazy(() => import("./pages/Settings"));
+const Authenticator = lazy(() => import("./pages/Authenticator"));
 
 export default function App() {
   const [user, setUser] = useState<User | null>();
@@ -64,6 +65,7 @@ export default function App() {
             <Route path="team" element={<Compare />} />
             <Route path="readiness" element={<Readiness />} />
             <Route path="settings" element={<Settings user={user} onUser={setUser} />} />
+            <Route path="authenticator" element={<Authenticator user={user} onUser={setUser} />} />
             <Route path="*" element={<Empty>This page does not exist.</Empty>} />
           </Route>
         </Routes>

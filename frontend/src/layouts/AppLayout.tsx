@@ -1,4 +1,4 @@
-import { Bell, BookOpen, Brain, Briefcase, CalendarDays, ClipboardCheck, Code2, Database, Gauge, LayoutDashboard, ListTodo, LogOut, Menu, Mic, Moon, Network, NotebookPen, Repeat, Settings, Square, Sun, TerminalSquare, TrendingUp, Trophy, Users, X } from "lucide-react";
+import { Bell, BookOpen, Brain, Briefcase, CalendarDays, ClipboardCheck, Code2, Database, Gauge, LayoutDashboard, ListTodo, LogOut, Menu, Mic, Moon, Network, NotebookPen, Repeat, Settings, ShieldCheck, Square, Sun, TerminalSquare, TrendingUp, Trophy, Users, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { useApi } from "../hooks/useApi";
@@ -10,7 +10,7 @@ import { attempt, Toaster } from "../components/ui";
 const NAV = [
   ["Prepare", [["/", "Dashboard", LayoutDashboard], ["/today", "Daily Tracker", ListTodo], ["/dsa", "DSA Bank", Code2], ["/cs", "CS Fundamentals", BookOpen], ["/sql", "SQL & DBMS", Database], ["/system-design", "System Design", Network], ["/ai-ml", "AI / ML", Brain], ["/languages", "Languages", TerminalSquare], ["/assessments", "Online Assessments", ClipboardCheck], ["/companies", "Companies", Briefcase]]],
   ["Practise", [["/revision", "Revision", Repeat], ["/notebook", "Notes & Mistakes", NotebookPen], ["/mocks", "Mock Interviews", Mic], ["/calendar", "Calendar & Planner", CalendarDays]]],
-  ["Measure", [["/analytics", "My Analytics", TrendingUp], ["/team", "Leaderboard", Trophy], ["/readiness", "Readiness Score", Gauge], ["/settings", "Settings & Team", Settings]]],
+  ["Measure", [["/analytics", "My Analytics", TrendingUp], ["/team", "Leaderboard", Trophy], ["/readiness", "Readiness Score", Gauge], ["/settings", "Settings & Team", Settings], ["/authenticator", "Authenticator", ShieldCheck]]],
 ] as const;
 
 function Timer() {

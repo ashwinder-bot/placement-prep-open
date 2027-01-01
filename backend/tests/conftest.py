@@ -6,6 +6,7 @@ _tmp = tempfile.mkdtemp()
 os.environ["DATABASE_URL"] = os.environ.get("TEST_DATABASE_URL") or f"sqlite:///{_tmp}/test.db"
 os.environ["ENVIRONMENT"] = "development"
 os.environ["SIGNUP_CODE"] = ""
+os.environ["CHECK_EMAIL_DOMAIN"] = "false"  # no DNS lookups in tests
 os.environ["DEFAULT_START_DATE"] = "2027-01-06"
 os.environ["STATIC_DIR"] = f"{_tmp}/none"
 

@@ -1,5 +1,6 @@
 import secrets
 
+from email_validator import EmailNotValidError, validate_email
 from fastapi import APIRouter, HTTPException, Request, Response
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
@@ -54,6 +55,12 @@ def register(body: schemas.Register, request: Request, response: Response, db: D
     if required and not secrets.compare_digest(body.signup_code.encode(), required.encode()):
         security.record_failure(key)
         raise HTTPException(403, "Wrong signup code")
+    if get_settings().check_email_domain:
+        try:
+            validate_email(body.email, check_deliverability=True, timeout=5)
+        except EmailNotValidError as exc:
+            security.record_failure(key)
+            raise HTTPException(422, "That email domain cannot receive mail. Check the spelling.") from exc
     team = None
     if body.invite_code:
         team = db.scalar(select(Team).where(Team.invite_code == body.invite_code))
